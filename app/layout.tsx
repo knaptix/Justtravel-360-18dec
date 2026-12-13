@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque } from 'next/font/google'
 import { SiteMotion } from '@/components/site-motion'
+import { PageTransition } from '@/components/page-transition'
 import { EnquiryButton } from '@/components/enquiry-button'
 import './globals.css'
 import './redesign.css'
@@ -11,5 +12,5 @@ const siteFont = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bri
 export const metadata: Metadata = { metadataBase: new URL('https://www.justtravel360.in'), title: 'JUSTTRAVEL360 | Your Personal Travel Partner', description: 'Personalised family holidays, honeymoon experiences, fixed departure group tours and hotel reservations, planned with transparent pricing and reliable human support.', openGraph: { siteName: 'JustTravel360', title: 'JUSTTRAVEL360 | Your Personal Travel Partner', description: 'Personalised holidays, hotel reservations and complete travel assistance from JustTravel360.', url: 'https://www.justtravel360.in', type: 'website' } }
 export const viewport: Viewport = { themeColor: '#172F46' }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background"><body className={`${siteFont.variable} font-sans antialiased`}><SiteMotion/>{children}</body></html>
+  return <html lang="en" className="bg-background"><body className={`${siteFont.variable} font-sans antialiased`}><SiteMotion/><PageTransition>{children}</PageTransition></body></html>
 }
