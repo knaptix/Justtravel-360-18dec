@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, BadgeCheck, Compass, Heart, Hotel, MapPin, Plane, ShieldCheck, Sparkles, UsersRound } from 'lucide-react'
 import { EnquiryButton } from '@/components/enquiry-button'
 import { HotelEnquiryForm } from '@/components/hotel-enquiry-form'
+import { HeroCarousel } from '@/components/hero-carousel'
 import type { getTrips } from '@/lib/cms'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
@@ -43,7 +44,7 @@ const services = [
 export function Homepage({ trips }: { trips: Trips }) {
   return <>
     <section className="jt-hero" aria-labelledby="jt-hero-title">
-      <div className="jt-hero-image" role="img" aria-label="Travellers taking in a dramatic mountain landscape" />
+      <HeroCarousel/>
       <div className="jt-hero-content wrap">
         <span className="jt-eyebrow">TRAVEL MADE PERSONAL. SERVICE MADE RELIABLE.</span>
         <h1 id="jt-hero-title">Every journey deserves the <em>right travel partner.</em></h1>
