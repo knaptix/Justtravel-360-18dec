@@ -1,0 +1,117 @@
+/* Site-wide type hierarchy */
+body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-bricolage), sans-serif;
+  text-wrap: balance;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.02;
+}
+
+h2 {
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+h3 {
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+
+p {
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.hero h1 {
+  font-size: clamp(3.4rem, 6.1vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1.01;
+}
+
+.hero h1 em,
+.discovery-hero h1 em,
+.gallery-hero h1 em,
+.together-inner h2 em,
+.thailand-offer h2 em,
+.enquiry-modal-intro h2 em,
+.section-heading h2 span,
+.story-copy h2 span,
+.faq-section h2 span,
+.community-copy h2 span,
+.journey-process h2 span,
+.voices-content h2 span,
+.instagram-heading h2 span {
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+
+.hero-content > p,
+.discovery-hero p,
+.inner-hero p,
+.editorial-hero p {
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.section-heading > p,
+.section-heading > div > p,
+.story-copy p,
+.benefit-grid p,
+.difference-section .benefit-card p,
+.faq-feature .faq-list details p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.eyebrow,
+.hero-kicker {
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.desktop-nav a,
+.find-booking {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.desktop-nav a {
+  font-size: 16.9px;
+}
+
+.btn,
+.header-cta,
+.finder-form button,
+.text-link {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .005em;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+@media (max-width: 1200px) {
+  .find-booking { font-size: 12px; }
+  .desktop-nav a { font-size: 15.6px; }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: clamp(2.7rem, 11vw, 3.25rem); }
+  .hero-content > p { font-size: 15px; }
+}

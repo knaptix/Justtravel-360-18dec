@@ -1,0 +1,60 @@
+/* Shared, progressive motion: content remains visible without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: page-arrive .55s cubic-bezier(.22,1,.36,1) both; }
+  [data-reveal="pending"] { opacity: 0; transform: translateY(24px); }
+  [data-reveal="visible"] { animation: reveal-up .75s cubic-bezier(.22,1,.36,1) var(--reveal-delay, 0ms) both; }
+  .hero-content h1, .discovery-hero h1, .inner-hero h1, .editorial-hero h1 { animation: heading-arrive .85s cubic-bezier(.22,1,.36,1) both; }
+  .hero-content p, .hero-content .btn { animation: reveal-up .8s cubic-bezier(.22,1,.36,1) .12s both; }
+  @supports (animation-timeline: view()) {
+    .voices-photo, .together-image, .story-image, .community-photo { animation: landscape-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  }
+}
+@keyframes page-arrive { from { opacity: .65; } to { opacity: 1; } }
+@keyframes reveal-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes heading-arrive { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes landscape-drift { from { background-position: center 40%; } to { background-position: center 60%; } }
+
+.difference-section { padding: 110px 0; background: var(--sand); color: var(--ink); }
+.difference-heading { margin-bottom: 42px; }
+.difference-section .benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.benefit-card { min-height: 220px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 26px; padding: 28px; background: var(--paper); color: var(--ink); position: relative; transition: background-color .35s ease, color .35s ease; }
+.benefit-icon { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ocean); transition: background-color .35s, color .35s, transform .35s; }
+.difference-section .benefit-card h3 { font-size: 20px; margin: 0 0 8px; }
+.difference-section .benefit-card p { color: var(--muted); font-size: 14px; }
+@media (hover:hover) { .benefit-card:hover { background: var(--ink); color: var(--paper); } .benefit-card:hover p { color: var(--sand); } .benefit-card:hover .benefit-icon { background: var(--paper); color: var(--ocean); transform: rotate(-10deg); } }
+
+.voices-feature { padding: 110px 0; background: var(--paper); color: var(--ink); }
+.voices-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 460px; }
+.voices-photo { min-height: 400px; display: flex; align-items: flex-end; padding: 32px; background: linear-gradient(0deg, rgba(23,63,53,.65), transparent 55%), url('/kashmir.png') center/cover; color: var(--paper); overflow: hidden; }
+.voices-photo span { font-size: 11px; letter-spacing: .16em; font-weight: 800; line-height: 1.7; }
+.voices-content { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 60px clamp(32px,6vw,90px); background: var(--ink); color: var(--paper); }
+.voices-content .eyebrow { color: var(--sand); }
+.voices-content h2 { font-size: clamp(36px,4vw,58px); margin: 20px 0; }
+.voices-content h2 span { color: #f47721; }
+.voices-content p { max-width: 390px; color: var(--sand); }
+.voices-link { display: flex; align-items: center; gap: 18px; margin-top: 32px; font-weight: 700; font-size: 14px; }
+.voices-link span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--sand); border-radius: 50%; transition: background-color .3s, color .3s, transform .3s; }
+.voices-link:hover span, .voices-link:focus-visible span { background: var(--paper); color: var(--ink); transform: translateX(5px); }
+
+.faq-feature { padding: 100px 0 120px; background: var(--sand); color: var(--ink); }
+.faq-feature .faq-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; }
+.faq-intro { position: sticky; top: 110px; }
+.faq-intro h2 { font-size: clamp(38px,4.5vw,64px); margin: 18px 0 20px; }
+.faq-intro h2 span { color: var(--ocean); }
+.faq-intro > p { color: var(--muted); margin-bottom: 24px; }
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-feature .faq-list details { background: var(--paper); color: var(--ink); border: 1px solid var(--line); padding: 0 24px; transition: border-color .3s, box-shadow .3s; }
+.faq-feature .faq-list details[open] { border-color: var(--ink); box-shadow: 0 10px 30px rgba(23,63,53,.07); }
+.faq-feature .faq-list summary { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; font-weight: 700; list-style: none; }
+.faq-feature .faq-list summary::-webkit-details-marker { display: none; }
+.faq-feature .faq-list summary span { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ocean); font-size: 23px; line-height: 1; transition: transform .3s, background-color .3s, color .3s; }
+.faq-feature .faq-list details[open] summary span { transform: rotate(45deg); background: var(--ink); color: var(--paper); }
+.faq-feature .faq-list details p { max-width: 570px; color: var(--muted); padding: 0 48px 24px 0; font-size: 14px; }
+
+.text-link svg, .btn svg, .header-cta svg { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.text-link:hover svg, .btn:hover svg, .header-cta:hover svg { transform: translateX(5px); }
+.trip-card img, .gallery-item img { transition: transform .65s cubic-bezier(.22,1,.36,1); }
+.trip-card:hover img, .gallery-item:hover img { transform: scale(1.045); }
+@media (max-width: 900px) { .difference-section .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .faq-feature .faq-section { gap: 40px; } .voices-layout { grid-template-columns: .9fr 1.1fr; } }
+@media (max-width: 600px) { .difference-section, .voices-feature { padding: 70px 0; } .difference-section .benefit-grid { grid-template-columns: 1fr; } .benefit-card { min-height: 175px; padding: 24px; } .voices-layout { grid-template-columns: 1fr; } .voices-photo { min-height: 280px; } .voices-content { padding: 42px 26px 48px; } .faq-feature { padding: 70px 0 80px; } .faq-feature .faq-section { grid-template-columns: 1fr; gap: 32px; } .faq-intro { position: static; } .faq-feature .faq-list details { padding: 0 18px; } .faq-feature .faq-list details p { padding-right: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-reveal="pending"] { opacity: 1; transform: none; } .benefit-card, .benefit-icon, .benefit-arrow, .voices-link span, .faq-list details, .faq-list summary span { transition: none; } }
