@@ -8,7 +8,7 @@ import './motion.css'
 import './typography.css'
 
 const siteFont = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' })
-export const metadata: Metadata = { title: 'JUSTTRAVEL360 | Your Personal Travel Partner', description: 'Personalised family holidays, honeymoon experiences, fixed departure group tours and hotel reservations, planned with transparent pricing and reliable human support.' }
+export const metadata: Metadata = { metadataBase: new URL('https://www.justtravel360.in'), title: 'JUSTTRAVEL360 | Your Personal Travel Partner', description: 'Personalised family holidays, honeymoon experiences, fixed departure group tours and hotel reservations, planned with transparent pricing and reliable human support.', openGraph: { siteName: 'JustTravel360', title: 'JUSTTRAVEL360 | Your Personal Travel Partner', description: 'Personalised holidays, hotel reservations and complete travel assistance from JustTravel360.', url: 'https://www.justtravel360.in', type: 'website' } }
 export const viewport: Viewport = { themeColor: '#172F46' }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" className="bg-background"><body className={`${siteFont.variable} font-sans antialiased`}><SiteMotion/>{children}</body></html>

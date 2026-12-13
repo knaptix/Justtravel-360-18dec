@@ -6,7 +6,7 @@ import { MessageCircle, Send, Trash2, X } from 'lucide-react'
 type Message = { role: 'user' | 'assistant'; content: string }
 const greeting: Message = { role: 'assistant', content: "Hey there! Planning your next adventure? Tell me what kind of journey you're dreaming about, and I'll help you get started." }
 const questions = ['Where can I travel next?', 'What trips are currently available?', 'How does the ₹4,999 booking option work?', 'Can I customise my trip?']
-const whatsapp = 'https://wa.me/917039673096?text=Hello%20JustTravel360%2C%20I%27d%20like%20help%20planning%20a%20trip.'
+const whatsapp = 'https://wa.me/918108801090?text=Hello%20JustTravel360%2C%20I%27d%20like%20help%20planning%20a%20trip.'
 
 export function TravelAssistant() {
   const [open, setOpen] = useState(false)

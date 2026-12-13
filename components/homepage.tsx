@@ -49,7 +49,7 @@ export function Homepage({ trips }: { trips: Trips }) {
         <h1 id="jt-hero-title">Every journey deserves the <em>right travel partner.</em></h1>
         <p>From memorable family holidays and romantic honeymoon escapes to exciting group departures, we make travel planning easier with personalised experiences, transparent pricing and dependable assistance.</p>
         <div className="jt-specialty-line">Family Holidays <i/> Honeymoon Experiences <i/> Fixed Departure Tours</div>
-        <div className="jt-hero-actions"><EnquiryButton destination="Tell us where you would like to travel" className="jt-button jt-button-gold">Plan your holiday <ArrowRight size={17}/></EnquiryButton><Link href="/departures" className="jt-button jt-button-outline">Explore fixed departures</Link><a className="jt-whatsapp-link" href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer">WhatsApp us <ArrowRight size={16}/></a></div>
+        <div className="jt-hero-actions"><EnquiryButton className="jt-button jt-button-gold">Plan your holiday <ArrowRight size={17}/></EnquiryButton><Link href="/departures" className="jt-button jt-button-outline">Explore fixed departures</Link><a className="jt-whatsapp-link" href="https://wa.me/918108801090" target="_blank" rel="noopener noreferrer">WhatsApp us <ArrowRight size={16}/></a></div>
       </div>
       <div className="jt-hero-caption"><MapPin size={15}/> Thoughtful journeys, planned around you</div>
     </section>

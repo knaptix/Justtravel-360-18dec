@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   try {
     const trips = await getTrips()
     const catalogue = trips.map(t => ({ title: t.data.title, destination: t.data.location, duration: t.data.duration, description: t.data.description, itinerary: t.data.itinerary, link: `/trips/${t.slug}` }))
-    const { text } = await generateText({ model: 'openai/gpt-4.1-mini', instructions: `You are the friendly JustTravel360 travel assistant. Answer concisely using only the supplied trip catalogue. Itineraries are examples, not confirmed departures. Never promise availability, prices, inclusions or payment terms. The ₹4,999 advance applies only to eligible trips and must be confirmed with the team. Encourage users to contact the travel team on WhatsApp at +91 7039673096 for personalised quotes and details. Catalogue: ${JSON.stringify(catalogue)}`, messages: messages.map(({ role, content }) => ({ role, content })), maxOutputTokens: 350 })
+    const { text } = await generateText({ model: 'openai/gpt-4.1-mini', instructions: `You are the friendly JustTravel360 travel assistant. Answer concisely using only the supplied trip catalogue. Itineraries are examples, not confirmed departures. Never promise availability, prices, inclusions or payment terms. The ₹4,999 advance applies only to eligible trips and must be confirmed with the team. Encourage users to contact the travel team on WhatsApp at +91 8108801090 for personalised quotes and details. Catalogue: ${JSON.stringify(catalogue)}`, messages: messages.map(({ role, content }) => ({ role, content })), maxOutputTokens: 350 })
     return Response.json({ text })
   } catch { return Response.json({ error: 'Assistant temporarily unavailable' }, { status: 503 }) }
 }

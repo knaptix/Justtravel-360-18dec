@@ -26,7 +26,7 @@ export function DiscoveryPage({ trips, query, destinations = false }: { trips: T
 
 export function TripDetailPage({ trip, trips }: { trip: Trip; trips: Trip[] }) {
   const t = trip.data
-  const whatsapp = `https://wa.me/917039673096?text=${encodeURIComponent(`Hello JustTravel360, I would like to enquire about ${t.title}.`)}`
+  const whatsapp = `https://wa.me/918108801090?text=${encodeURIComponent(`Hello JustTravel360, I would like to enquire about ${t.title}.`)}`
   const similar = trips.filter(item => item.slug !== trip.slug && (item.data.region === t.region || item.data.category.split(' · ').some(category => t.category.includes(category)))).slice(0, 3)
   return <>
     <section className="detail-hero detail-hero-updated" style={{ backgroundImage: `linear-gradient(90deg, rgba(23,63,53,.83), rgba(23,63,53,.25)), url(${t.image})` }}><div className="wrap"><Link href="/trips" className="detail-back"><ArrowLeft size={15}/> ALL JOURNEYS</Link><span className="eyebrow light">A CUSTOMISABLE SAMPLE JOURNEY</span><h1>{t.title}</h1><p><MapPin size={16}/> {t.location} <Clock3 size={16}/> {t.duration}</p></div></section>

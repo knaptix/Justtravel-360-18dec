@@ -3,11 +3,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowRight, MessageCircle, X } from 'lucide-react'
 
-export function EnquiryButton({ children, destination = '', className = 'btn btn-primary', autoOpenDelay, hideTrigger = false }: { children: React.ReactNode; destination?: string; className?: string; autoOpenDelay?: number; hideTrigger?: boolean }) {
+const holidayTypes = ['Family Holiday', 'Honeymoon', 'Fixed Departure', 'Domestic Holiday', 'International Holiday', 'Customised Holiday'] as const
+
+export function EnquiryButton({ children, destination = '', holidayType, enquiryContext, className = 'btn btn-primary', autoOpenDelay, hideTrigger = false }: { children: React.ReactNode; destination?: string; holidayType?: string; enquiryContext?: string; className?: string; autoOpenDelay?: number; hideTrigger?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
   const [whatsappUrl, setWhatsappUrl] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const selectedHolidayType = holidayType && holidayTypes.includes(holidayType as (typeof holidayTypes)[number]) ? holidayType : holidayTypes.includes(destination as (typeof holidayTypes)[number]) ? destination : 'Customised Holiday'
 
   useEffect(() => {
     if (autoOpenDelay === undefined) return
@@ -27,21 +31,28 @@ export function EnquiryButton({ children, destination = '', className = 'btn btn
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     const message = [
-      'Hello JustTravel360! I would like a customised trip quote.',
+      `Hello JustTravel360! I would like help with ${enquiryContext || 'a customised trip quote'}.`,
       `Name: ${form.get('name')}`,
       `Phone: ${form.get('phone')}`,
+      `Email: ${form.get('email') || 'Not specified'}`,
+      `Holiday type: ${form.get('holidayType')}`,
       `Destination: ${form.get('destination')}`,
+      `Departure city: ${form.get('departureCity') || 'Not specified'}`,
       `Travel dates: ${form.get('dates') || 'Flexible'}`,
-      `Travellers: ${form.get('travellers')}`,
-      `Trip ideas: ${form.get('ideas') || 'Please help me plan'}`,
+      `Adults: ${form.get('adults')}`,
+      `Children: ${form.get('children')}`,
+      `Approximate budget: ${form.get('budget') || 'Not specified'}`,
+      `Additional requirements: ${form.get('ideas') || 'None'}`,
     ].join('\n')
-    const url = `https://wa.me/917039673096?text=${encodeURIComponent(message)}`
+    const url = `https://wa.me/918108801090?text=${encodeURIComponent(message)}`
     setWhatsappUrl(url)
+    setSubmitted(true)
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   function openDialog() {
     setWhatsappUrl('')
+    setSubmitted(false)
     dialogRef.current?.showModal()
   }
 
@@ -59,12 +70,17 @@ export function EnquiryButton({ children, destination = '', className = 'btn btn
           <div className="enquiry-fields">
             <label>Your name<input name="name" autoComplete="name" maxLength={80} required placeholder="How should we call you?" /></label>
             <label>Phone number<input name="phone" type="tel" autoComplete="tel" maxLength={25} required placeholder="Your contact number" /></label>
-            <label>Where to?<input name="destination" defaultValue={destination} maxLength={100} required placeholder="Your dream destination" /></label>
-            <label>When are you thinking?<input name="dates" maxLength={100} placeholder="Dates or flexible" /></label>
-            <label>Number of travellers<input name="travellers" type="number" min="1" max="30" defaultValue="2" required /></label>
-            <label>Anything else? (optional)<input name="ideas" maxLength={300} placeholder="Your ideas, budget or interests" /></label>
+            <label>Email address (optional)<input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" /></label>
+            <label>Holiday type<select name="holidayType" defaultValue={selectedHolidayType}><option>Family Holiday</option><option>Honeymoon</option><option>Fixed Departure</option><option>Domestic Holiday</option><option>International Holiday</option><option>Customised Holiday</option></select></label>
+            <label>Destination<input name="destination" defaultValue={destination} maxLength={100} required placeholder="Your dream destination" /></label>
+            <label>Departure city<input name="departureCity" maxLength={100} placeholder="City you’ll travel from" /></label>
+            <label>Travel dates<input name="dates" maxLength={100} placeholder="Dates or flexible" /></label>
+            <label>Adults<input name="adults" type="number" min="1" max="30" defaultValue="2" required /></label>
+            <label>Children<input name="children" type="number" min="0" max="20" defaultValue="0" required /></label>
+            <label>Approximate budget<input name="budget" maxLength={60} placeholder="Per person or total" /></label>
+            <label>Additional requirements<input name="ideas" maxLength={300} placeholder="Interests, rooms or other needs" /></label>
           </div>
-          <button type="submit" className="btn btn-primary enquiry-submit"><MessageCircle size={18}/> Continue to WhatsApp <ArrowRight size={17}/></button>
+          <button type="submit" className="btn btn-primary enquiry-submit" disabled={submitted}><MessageCircle size={18}/> {submitted ? 'Enquiry prepared' : 'Continue to WhatsApp'} <ArrowRight size={17}/></button>
           <p className="enquiry-privacy">Your details will be included in a WhatsApp message. Please send it there to submit your enquiry.</p>
           {whatsappUrl && <p className="enquiry-ready" role="status">Your message is ready. <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp</a> and send it to our team.</p>}
         </form>
