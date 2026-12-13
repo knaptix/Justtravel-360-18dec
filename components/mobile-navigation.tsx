@@ -37,7 +37,7 @@ export function MobileNavigation({ links }: { links: string[][] }) {
           </div>
           <nav className="mobile-nav-links" aria-label="Mobile navigation">
             {links.map(([label, href]) => (
-              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => dialogRef.current?.close()}>
+              <Link key={label} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => dialogRef.current?.close()}>
                 <span>{label}</span><ArrowRight size={18} aria-hidden="true" />
               </Link>
             ))}
