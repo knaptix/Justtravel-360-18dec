@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { ArrowRight, Check, Heart, Hotel, Plane, Users } from 'lucide-react'
+import { ArrowRight, Check, Heart, Hotel, MapPin, Plane, Users } from 'lucide-react'
 import { EnquiryButton } from '@/components/enquiry-button'
 import { HotelEnquiryForm } from '@/components/hotel-enquiry-form'
+import { DepartureExplorer, type DepartureTrip } from '@/components/departure-explorer'
 
 const phone = '918108801090'
 const wa = (message: string) => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
@@ -48,8 +49,29 @@ export function PackagesPage() {
   return <div className="service-page"><section className="service-hero package-hero"><div className="service-hero-copy"><span className="service-eyebrow">HOLIDAY PACKAGES</span><h1>More than a destination. A journey made for you.</h1><p>Explore domestic and international trip ideas, then ask us to tailor the route, duration and stay to your preferences. Pricing and availability are confirmed individually.</p><div className="service-actions"><Link className="service-primary" href="/trips">Browse trip ideas <ArrowRight size={17}/></Link><EnquiryButton enquiryContext="holiday package" className="service-secondary">Get a tailored plan</EnquiryButton></div></div><div className="service-hero-image" role="img" aria-label="A scenic travel destination" /></section><section className="service-section"><div className="service-section-heading"><div><span className="service-eyebrow">FIND YOUR KIND OF TRIP</span><h2>Start with what matters to you.</h2></div></div><div className="service-category-grid">{[['Domestic holidays','Explore journeys across India','/trips?region=India'],['International holidays','Discover experiences beyond India','/trips?region=International'],['Family holidays','Plan a trip for every generation','/family-holidays'],['Honeymoon escapes','Make the beginning unforgettable','/honeymoon-holidays']].map(([title, description, href])=><Link href={href} className="service-category" key={title}><span>{title}</span><p>{description}</p><ArrowRight size={19}/></Link>)}</div></section></div>
 }
 
-export function DeparturesPage() {
-  return <div className="service-page departures-page"><section className="service-hero departure-hero"><div className="service-hero-copy"><span className="service-eyebrow">FIXED DEPARTURE GROUP TOURS</span><h1>New Destinations. New Connections. Shared Experiences.</h1><p>Meet curious travellers and explore together on a planned group journey. Ask our team about destinations, schedules and whether a suitable departure is being arranged.</p><div className="service-actions"><EnquiryButton holidayType="Fixed Departure" enquiryContext="fixed departure group tour" className="service-primary">Explore Upcoming Departures <ArrowRight size={17}/></EnquiryButton><Link href="/trips" className="service-secondary">Explore trip ideas</Link></div></div><div className="service-hero-image" role="img" aria-label="Travellers exploring a scenic mountain destination together"/></section><section className="service-section service-intro"><div><span className="service-eyebrow">TRAVEL TOGETHER</span><h2>Shared plans. Room for discovery.</h2><p>Fixed departure tours are scheduled group journeys with a planned route and shared experiences. The team will confirm each tour’s departure date, duration, price, inclusions and exclusions before you book.</p></div><ul className="service-checklist"><li><Check size={18}/>Domestic and international tour enquiries</li><li><Check size={18}/>Itineraries and departure details shared when confirmed</li><li><Check size={18}/>Clear inclusions and exclusions before payment</li><li><Check size={18}/>Booking assistance from the travel team</li></ul></section><section className="service-section departure-notice"><span className="service-eyebrow">SCHEDULE STATUS</span><h2>No confirmed group dates are listed right now.</h2><p>We won’t invent schedules, prices or availability. Contact the team to ask what is being planned, register your interest or discuss a private itinerary.</p><EnquiryButton holidayType="Fixed Departure" enquiryContext="fixed departure group tour" className="service-primary">Ask about upcoming tours <ArrowRight size={17}/></EnquiryButton></section><ServiceFaq items={[["What details are provided before booking?", "For a confirmed tour, ask for the departure date, itinerary, duration, starting price, inclusions, exclusions, cancellation conditions and payment schedule in writing."], ["Can I enquire for several travellers?", "Yes. Share the selected tour, preferred departure, traveller count and contact details so the team can respond with current options."], ["Are any departure dates or prices confirmed?", "No group departure dates are currently published here. Contact the team for current planning updates; availability and prices must be confirmed before booking."]]}/></div>
+export function DeparturesPage({ trips }: { trips: DepartureTrip[] }) {
+  return <div className="service-page departures-page">
+    <section className="service-hero departure-hero">
+      <div className="service-hero-copy">
+        <span className="service-eyebrow">FIXED DEPARTURE GROUP TOURS</span>
+        <h1>Better journeys happen together.</h1>
+        <p>Discover routes made for sharing. Explore our sample journeys, then talk with a travel specialist about group dates and availability.</p>
+        <div className="departure-hero-actions">
+          <a href="#departure-journeys" className="departure-hero-primary">Explore journeys <ArrowRight size={17} aria-hidden="true"/></a>
+          <EnquiryButton holidayType="Fixed Departure" enquiryContext="a fixed departure group tour" className="departure-hero-secondary">Ask about group dates</EnquiryButton>
+        </div>
+        <div className="departure-hero-caption"><MapPin size={16} aria-hidden="true"/><span>India and beyond, planned around travelling together.</span></div>
+      </div>
+      <div className="service-hero-image departure-hero-image" role="img" aria-label="A small group of travellers walking together in the Himalayas" />
+      <div className="departure-hero-stamp"><span>CURATED ROUTES</span><span>SHARED EXPERIENCES</span></div>
+    </section>
+    <DepartureExplorer trips={trips}/>
+    <section className="service-section departure-notice">
+      <div className="departure-notice-copy"><span className="service-eyebrow">TRAVEL WITH CLARITY</span><h2>Good group journeys start with good details.</h2><p>Before you book, our team will confirm the departure date, itinerary, duration, price, inclusions, exclusions and cancellation terms for your selected trip.</p></div>
+      <ul className="service-checklist"><li><Check size={18}/>Ask about current group schedules</li><li><Check size={18}/>Review the itinerary and trip duration</li><li><Check size={18}/>Confirm prices and what is included</li><li><Check size={18}/>Get booking help from a travel specialist</li></ul>
+    </section>
+    <ServiceFaq items={[["What details are provided before booking?", "For a confirmed tour, ask for the departure date, itinerary, duration, starting price, inclusions, exclusions, cancellation conditions and payment schedule in writing."], ["Can I enquire for several travellers?", "Yes. Share the selected journey, preferred dates, traveller count and contact details so the team can respond with current options."], ["Are any departure dates or prices confirmed?", "No group departure dates are currently published here. Contact the team for current planning updates; availability and prices must be confirmed before booking."]]}/>
+  </div>
 }
 
 export function FlightsVisaPage() {

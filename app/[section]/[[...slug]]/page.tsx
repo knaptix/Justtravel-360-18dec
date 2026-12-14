@@ -71,7 +71,10 @@ export default async function Inner({ params, searchParams }: { params: Promise<
   else if (section === 'hotels') content = <HotelsPage/>
   else if (section === 'holiday-packages') content = <PackagesPage/>
   else if (section === 'flights-visa') content = <FlightsVisaPage/>
-  else if (section === 'departures') content = <DeparturesPage/>
+  else if (section === 'departures') {
+    const trips = await getTrips()
+    content = <DeparturesPage trips={trips.map(({ slug, data }) => ({ slug, data: { title: data.title, location: data.location, duration: data.duration, category: data.category, image: data.image, description: data.description, region: data.region } }))}/>
+  }
   else if (section === 'gallery') content = <Gallery/>
   else if (section === 'plan') { const trips = await getTrips(); content = <BookingPreview trips={trips.map(({ slug, data }) => ({ slug, title: data.title }))} initialTrip={typeof query.trip === 'string' ? query.trip : undefined}/> }
   else if (section === 'about') content = <AboutPage/>
