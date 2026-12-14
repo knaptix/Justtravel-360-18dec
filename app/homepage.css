@@ -99,3 +99,12 @@
 @media(max-width:600px){.jt-proof-experience{padding:58px 0}.jt-proof-heading{margin-bottom:26px}.jt-proof-heading h2{font-size:38px}.jt-proof-heading h2 br{display:none}.jt-proof-layout{gap:22px}.jt-proof-visual{min-height:430px;border-radius:13px}.jt-proof-location{top:15px;left:15px}.jt-proof-photo-caption{right:20px;bottom:22px;left:20px}.jt-proof-photo-caption h3{font-size:30px}.jt-proof-photo-caption p{font-size:13px}.jt-proof-tabs{gap:7px;margin-bottom:16px}.jt-proof-tabs button{min-height:40px;padding:0 11px;font-size:11px}.jt-proof-feature{gap:12px;padding:18px 0}.jt-proof-feature h3{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.jt-proof-visual,.jt-proof-benefits{animation:none}.jt-proof-image,.jt-proof-tabs button,.jt-proof-link{transition:none}.jt-proof-visual:hover .jt-proof-image,.jt-proof-tabs button:hover{transform:none}}
 
+.jt-final{display:grid;min-height:460px;place-items:center;overflow:hidden;padding:clamp(76px,10vw,132px) 0;background-image:linear-gradient(90deg,rgba(37,43,40,.8),rgba(37,43,40,.56)),linear-gradient(0deg,rgba(37,43,40,.34),rgba(37,43,40,.2)),url('/journey-cta.png');background-position:center;background-size:cover;color:var(--paper);text-align:center}
+.jt-final .wrap{position:relative;z-index:1;width:min(1000px,calc(100% - 48px));margin-inline:auto}
+.jt-final .jt-eyebrow{color:var(--accent)}
+.jt-final h2{max-width:1000px;margin:20px auto 0;color:var(--paper);font-size:clamp(40px,6.2vw,82px);line-height:1.06;letter-spacing:-.05em;text-wrap:balance}
+.jt-final p{max-width:620px;margin:20px auto 30px;color:rgba(255,255,255,.88);font-size:16px;line-height:1.65}
+.jt-final .jt-button{margin-inline:auto}
+@media(max-width:600px){.jt-final{min-height:400px;padding:72px 0}.jt-final .wrap{width:calc(100% - 40px)}.jt-final h2{font-size:clamp(36px,10vw,48px)}.jt-final p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.jt-final{scroll-behavior:auto}}
+
