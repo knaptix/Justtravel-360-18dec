@@ -6,10 +6,11 @@ import { HeroCarousel } from '@/components/hero-carousel'
 import { CuratedPackages } from '@/components/curated-packages'
 import { CountUpStat } from '@/components/count-up-stat'
 import { TravelBenefitsExperience } from '@/components/travel-benefits-experience'
-import type { getCompanyStats, getTrips } from '@/lib/cms'
+import type { getCompanyStats, getDestinationHighlights, getTrips } from '@/lib/cms'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
 type CompanyStats = NonNullable<Awaited<ReturnType<typeof getCompanyStats>>>
+type DestinationHighlights = Awaited<ReturnType<typeof getDestinationHighlights>>
 
 const companyStoryPhotos = [
   { src: '/home-hero-couple.png', alt: 'A couple enjoying a trip together' },
@@ -31,14 +32,10 @@ const specialties = [
   { title: 'Honeymoon holidays', headline: 'Your new beginning deserves something special.', text: 'Romantic destinations, handpicked stays and thoughtful details made personal.', image: '/bali-coast.png', icon: Heart },
   { title: 'Fixed departure tours', headline: 'Explore more. Travel together.', text: 'Planned group journeys with coordinated arrangements and dedicated assistance.', image: '/trip-singapore.png', icon: Compass },
 ]
-const destinations = [
-  ['Kashmir', 'Alpine landscapes and memorable family escapes.', '/kashmir.png'],
-  ['Bali', 'Island days, lush scenery and intimate stays.', '/bali-coast.png'],
-  ['Andaman Islands', 'Clear-water beaches and island adventures.', '/andaman-islands.png'],
-  ['Spiti', 'High mountain roads and quiet horizons.', '/spiti.png'],
-  ['Singapore', 'A vibrant city break for every kind of traveller.', '/trip-singapore.png'],
-  ['Rajasthan', 'Colourful heritage, warm hospitality and culture.', '/india-culture.png'],
-]
+const destinationGroups = [
+  { region: 'India', label: 'DOMESTIC HOLIDAYS', heading: 'Explore India', description: 'Big landscapes, vibrant culture and unforgettable breaks closer to home.' },
+  { region: 'International', label: 'INTERNATIONAL HOLIDAYS', heading: 'Go beyond borders', description: 'Find your next far-flung escape, from island hideaways to bright city breaks.' },
+] as const
 const services = [
   ['Domestic holidays', 'Made-to-fit breaks across India.'],
   ['International holidays', 'Personalised itineraries abroad.'],
@@ -52,7 +49,7 @@ const services = [
   ['F1, cricket & FIFA travel', 'Plan a trip around live sport.'],
 ]
 
-export function Homepage({ trips, companyStats }: { trips: Trips; companyStats: CompanyStats | null }) {
+export function Homepage({ trips, companyStats, destinations }: { trips: Trips; companyStats: CompanyStats | null; destinations: DestinationHighlights }) {
   return <>
     <section className="jt-hero" aria-labelledby="jt-hero-title">
       <HeroCarousel/>
@@ -81,7 +78,7 @@ export function Homepage({ trips, companyStats }: { trips: Trips; companyStats: 
 
     <section className="jt-hotels" id="hotels"><div className="wrap"><div className="jt-section-heading"><div><span className="jt-eyebrow">HOTEL RESERVATIONS</span><h2>Find your perfect stay.</h2></div><p>From a family vacation to a honeymoon or a weekend escape, we help you find accommodation that matches your budget, location and preferences.</p></div><div className="jt-hotel-highlights"><span><BadgeCheck size={17}/> Handpicked hotel options</span><span><BadgeCheck size={17}/> Options for different budgets</span><span><BadgeCheck size={17}/> Clear room and meal details</span><span><BadgeCheck size={17}/> Booking and voucher support</span></div><div className="jt-hotel-layout"><div className="jt-hotel-visuals"><div className="jt-hotel-photo jt-hotel-photo-main" role="img" aria-label="A scenic resort stay beside the sea"/><div className="jt-hotel-photo jt-hotel-photo-side" role="img" aria-label="A peaceful island destination"/><div className="jt-hotel-note"><Hotel size={20}/><p>Stay options thoughtfully matched to your journey.</p></div></div><HotelEnquiryForm/></div></div></section>
 
-    <section className="jt-destinations wrap"><div className="jt-section-heading"><div><span className="jt-eyebrow">DESTINATION INSPIRATION</span><h2>Find your next<br/>favourite destination.</h2></div><p>Places for unhurried family time, a romantic escape or the next shared adventure.</p></div><div className="jt-destination-grid">{destinations.map(([name, text, image])=><Link href={`/destinations?search=${encodeURIComponent(name)}`} className="jt-destination-card" key={name} style={{ backgroundImage: `linear-gradient(0deg,rgba(37,43,40,.86),rgba(37,43,40,0) 72%),url(${image})` }}><span>{name}</span><p>{text}</p><b>Explore destination <ArrowRight size={15}/></b></Link>)}</div><div className="jt-destination-more"><span>Also plan a trip to Thailand, Vietnam, Japan, Maldives, Europe, Dubai, Himachal Pradesh, Uttarakhand, Kerala, Goa and Northeast India.</span><Link href="/destinations">See all destinations <ArrowRight size={16}/></Link></div></section>
+    <section className="jt-destinations wrap" aria-labelledby="jt-destinations-title"><div className="jt-section-heading"><div><span className="jt-eyebrow">DESTINATION INSPIRATION</span><h2 id="jt-destinations-title">Find your next<br/>favourite destination.</h2></div><p>Choose a home-grown escape or set your sights on somewhere new abroad.</p></div><div className="jt-destination-groups">{destinationGroups.map((group) => { const groupDestinations = destinations.filter(({ data }) => data.region === group.region); if (!groupDestinations.length) return null; return <section className="jt-destination-group" key={group.region} aria-labelledby={`destination-group-${group.region.toLowerCase()}`}><div className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-group-${group.region.toLowerCase()}`}>{group.heading}</h3></div><p>{group.description}</p></div><div className="jt-destination-grid">{groupDestinations.map(({ slug, data }) => <Link href={`/destinations?region=${encodeURIComponent(group.region)}&destination=${encodeURIComponent(data.title)}`} className="jt-destination-card" key={slug} style={{ backgroundImage: `linear-gradient(0deg,rgba(37,43,40,.82) 0%,rgba(37,43,40,.18) 54%,rgba(37,43,40,0) 78%),url(${data.image})` }}><span>{data.title}</span><p>{data.description}</p><b>Explore destination <ArrowRight size={15}/></b></Link>)}</div></section>})}</div><div className="jt-destination-more"><span>Looking for somewhere else? Ask our team to help shape a trip to the destination on your wish list.</span><Link href="/destinations">See all destinations <ArrowRight size={16}/></Link></div></section>
 
     <section className="jt-services" id="services"><div className="wrap"><div className="jt-section-heading"><div><span className="jt-eyebrow">TRAVEL, THOUGHTFULLY ARRANGED</span><h2>Everything you need<br/>for your next journey.</h2></div><p>Essential travel services through one reliable travel partner, shaped around your plans.</p></div><div className="jt-services-list">{services.map(([service, description])=><Link key={service} href="/contact"><span><strong>{service}</strong><small>{description}</small></span><ArrowRight size={15}/></Link>)}</div></div></section>
 

@@ -108,3 +108,15 @@
 @media(max-width:600px){.jt-final{min-height:400px;padding:72px 0}.jt-final .wrap{width:calc(100% - 40px)}.jt-final h2{font-size:clamp(36px,10vw,48px)}.jt-final p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.jt-final{scroll-behavior:auto}}
 
+.jt-destination-groups{display:flex;flex-direction:column;gap:42px}
+.jt-destination-group-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+.jt-destination-group-heading .jt-eyebrow{color:var(--forest)}
+.jt-destination-group-heading h3{margin-top:7px;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em}
+.jt-destination-group-heading>p{max-width:480px;color:var(--muted)}
+.jt-destination-group .jt-destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.jt-destination-group .jt-destination-card{min-height:320px;background-position:center;background-size:cover}
+.jt-destination-card>span{font-size:clamp(22px,2.3vw,30px);font-weight:800}
+.jt-destination-card p{max-width:330px}
+@media(max-width:900px){.jt-destination-group-heading{align-items:flex-start;flex-direction:column;gap:10px}.jt-destination-group .jt-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jt-destination-groups{gap:32px}.jt-destination-group-heading h3{font-size:30px}.jt-destination-group .jt-destination-grid{grid-template-columns:1fr;gap:12px}.jt-destination-group .jt-destination-card{min-height:270px}}
+

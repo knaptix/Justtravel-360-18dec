@@ -6,6 +6,10 @@ export async function getTrips() {
   return (await cms.getEntries('trips')).filter((trip) => trip.data.status === 'published')
 }
 
+export async function getDestinationHighlights() {
+  return (await cms.getEntries('destinations')).filter((destination) => destination.data.status === 'published')
+}
+
 export async function getCompanyStats() {
   const entry = await cms.getEntry('companyStats', 'our-numbers')
   return entry?.data.status === 'published' ? entry : null
