@@ -7,6 +7,7 @@ image: /trip-andaman-islands.png
 description: Explore Port Blair, Havelock and Neil Island on a relaxed island-hopping journey.
 region: India
 status: published
+featured: true
 itinerary: |
   Day 1 — Arrive in Port Blair; visit Corbyn’s Cove, the jail museum and the Cellular Jail light and sound show.
   Day 2 — Take a ferry to Havelock Island and visit Radhanagar Beach.

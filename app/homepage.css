@@ -8,3 +8,31 @@
 @media(max-width:600px){.jt-form-progress{gap:4px}.jt-form-progress li{flex-direction:column;align-items:flex-start;gap:5px;font-size:10px}.jt-form-step{min-height:250px}.jt-form-actions .jt-button{flex:1;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.jt-form-progress li,.jt-form-back,.jt-form-actions .jt-button{transition:none}}
 @media(max-width:600px){.jt-hero-controls{bottom:17px}.jt-hero-caption{bottom:20px;max-width:50%;text-align:right}}
+
+.jt-hero{min-height:clamp(740px,88svh,900px)}
+.jt-hero-image:after{background:linear-gradient(105deg,rgba(23,47,70,.84) 0%,rgba(22,135,127,.53) 54%,rgba(22,135,127,.12) 100%),linear-gradient(0deg,rgba(23,47,70,.38),transparent 48%)}
+.jt-hero-slide{filter:saturate(1.14)}
+.jt-curated{padding:90px 0 94px;background:var(--paper);overflow:hidden}
+.jt-curated-heading{align-items:flex-end;margin-bottom:30px}
+.jt-curated-heading h2{max-width:760px;font-size:clamp(36px,4.6vw,60px);line-height:1.08;letter-spacing:-.045em}
+.jt-curated-heading h2 em{color:var(--teal);font-style:normal}
+.jt-curated-actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.jt-curated-controls{display:flex;gap:9px}
+.jt-curated-controls button{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.jt-curated-controls button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.jt-curated-controls button:focus-visible,.jt-curated-track:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.jt-curated-track{display:flex;gap:18px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.jt-curated-track::-webkit-scrollbar{display:none}
+.jt-curated-card{position:relative;isolation:isolate;display:flex;flex:0 0 clamp(270px,27vw,350px);height:430px;align-items:flex-end;overflow:hidden;padding:23px;border-radius:24px;background:var(--ink);color:var(--paper);scroll-snap-align:start}
+.jt-curated-card:hover .jt-curated-image{transform:scale(1.045)}
+.jt-curated-image{z-index:0;object-fit:cover;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.jt-curated-card::after{position:absolute;z-index:1;inset:0;content:'';background:linear-gradient(0deg,rgba(23,47,70,.94) 0%,rgba(23,47,70,.50) 38%,rgba(23,47,70,.02) 78%);pointer-events:none}
+.jt-curated-tag{position:absolute;z-index:2;top:18px;left:18px;padding:7px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(23,47,70,.74);color:var(--paper);font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
+.jt-curated-copy{position:relative;z-index:2;width:100%;color:var(--paper)}
+.jt-curated-location{display:block;margin-bottom:8px;color:#F2C75C;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.jt-curated-copy h3{margin:0 0 17px;color:var(--paper);font-size:clamp(25px,2.3vw,32px);font-style:italic;line-height:1.12;letter-spacing:-.035em}
+.jt-curated-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px solid rgba(255,255,255,.35);color:var(--paper);font-size:12px;font-weight:650}
+.jt-curated-meta span:last-child{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.jt-curated{padding:72px 0}.jt-curated-heading{align-items:flex-start}.jt-curated-actions{gap:12px}.jt-curated-card{flex-basis:clamp(270px,42vw,340px);height:400px}}
+@media(max-width:600px){.jt-hero{min-height:max(700px,82svh)}.jt-curated{padding:60px 0 66px}.jt-curated-heading{gap:18px}.jt-curated-heading h2{font-size:38px}.jt-curated-actions{width:100%;justify-content:space-between}.jt-curated-controls button{width:42px;height:42px}.jt-curated-track{gap:13px;margin-right:-20px;padding-right:20px}.jt-curated-card{flex-basis:82vw;height:390px;padding:20px}.jt-curated-tag{top:15px;left:15px}}
+@media(prefers-reduced-motion:reduce){.jt-curated-track{scroll-behavior:auto}.jt-curated-controls button,.jt-curated-image{transition:none}.jt-curated-card:hover .jt-curated-image{transform:none}}

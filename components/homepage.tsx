@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, Compass, Heart, Hotel, MapPin, Plane, ShieldChe
 import { EnquiryButton } from '@/components/enquiry-button'
 import { HotelEnquiryForm } from '@/components/hotel-enquiry-form'
 import { HeroCarousel } from '@/components/hero-carousel'
+import { CuratedPackages } from '@/components/curated-packages'
 import type { getTrips } from '@/lib/cms'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
@@ -54,6 +55,8 @@ export function Homepage({ trips }: { trips: Trips }) {
       </div>
       <div className="jt-hero-caption"><MapPin size={15}/> Thoughtful journeys, planned around you</div>
     </section>
+
+    <CuratedPackages trips={trips.filter(({ data }) => data.featured)}/>
 
     <section className="jt-section jt-specialties wrap" aria-labelledby="specialties-title">
       <div className="jt-section-heading"><div><span className="jt-eyebrow">OUR SPECIALITIES</span><h2 id="specialties-title">Travel experiences<br/>designed around you.</h2></div><p>Every traveller has a different reason to explore. We specialise in creating journeys that match your expectations.</p></div>

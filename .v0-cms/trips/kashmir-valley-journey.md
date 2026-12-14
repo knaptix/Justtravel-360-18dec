@@ -7,6 +7,7 @@ image: /kashmir.png
 description: A scenic journey through Srinagar, Gulmarg, Pahalgam and the valleys beyond.
 region: India
 status: published
+featured: true
 itinerary: |
   Day 1 — Arrive in Srinagar and visit local sights, Mughal gardens and Dal Lake.
   Day 2 — Travel to Gulmarg for mountain scenery and optional activities.

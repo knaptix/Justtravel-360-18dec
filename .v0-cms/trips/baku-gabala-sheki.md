@@ -7,6 +7,7 @@ image: /trip-azerbaijan.png
 description: Discover Azerbaijan’s capital, mountain towns and historic landscapes.
 region: International
 status: published
+featured: true
 itinerary: |
   Day 1 — Arrive in Baku.
   Day 2 — Explore Baku on a city tour.

@@ -8,4 +8,5 @@ image: /spiti.png
 description: Take the long way through landscapes that stay with you.
 region: India
 status: published
+featured: true
 ---
