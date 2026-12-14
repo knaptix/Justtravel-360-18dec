@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { EnquiryButton } from '@/components/enquiry-button'
+import { TravelEnquiryForm } from '@/components/travel-enquiry-form'
 import { ArrowRight, Compass, HeartHandshake, Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react'
 
 const whatsapp = 'https://wa.me/918108801090'
@@ -117,6 +118,12 @@ export function ContactPage() {
             <p>{description}</p>
           </article>)}
         </div>
+      </div>
+    </section>
+
+    <section className="jt-travel-enquiry section" aria-labelledby="travel-enquiry-heading">
+      <div className="wrap">
+        <TravelEnquiryForm />
       </div>
     </section>
 
