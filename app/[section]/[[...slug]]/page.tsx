@@ -22,7 +22,7 @@ const seoPages: Record<string, { title: string; description: string }> = {
   destinations: { title: 'Travel Destinations & Holiday Ideas | JustTravel360', description: 'Discover domestic and international travel destinations and explore sample journeys from JustTravel360.' },
   trips: { title: 'Customisable Holiday Packages & Trips | JustTravel360', description: 'Explore customisable sample itineraries and request current pricing, inclusions and availability.' },
   about: { title: 'About JustTravel360 | Your Personal Travel Partner', description: 'Learn about JustTravel360’s thoughtful approach to personalised holidays, travel planning and human support.' },
-  contact: { title: 'Contact JustTravel360 | Mumbai Travel Assistance', description: 'Contact JustTravel360 for travel planning, hotel reservations and trip enquiries. Office in Malad West, Mumbai.' },
+  contact: { title: 'Plan Your Next Holiday | Contact JustTravel360', description: 'Share your travel dreams with JustTravel360. Get personalised holiday planning, expert guidance and dedicated support from our Mumbai team.' },
   experiences: { title: 'Travel Experiences & Holiday Styles | JustTravel360', description: 'Find adventure, mountain escapes, road trips, romantic getaways and local experiences with JustTravel360.' },
   gallery: { title: 'Travel Gallery | JustTravel360', description: 'Explore travel inspiration and destination imagery from JustTravel360.' },
   stories: { title: 'Travel Stories & Inspiration | JustTravel360', description: 'Find inspiration for your next journey with JustTravel360.' },

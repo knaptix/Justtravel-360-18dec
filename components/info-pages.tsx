@@ -1,6 +1,7 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { EnquiryButton } from '@/components/enquiry-button'
-import { ArrowRight, Compass, HeartHandshake, MessageCircle, Sparkles } from 'lucide-react'
+import { ArrowRight, Compass, HeartHandshake, Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react'
 
 const whatsapp = 'https://wa.me/918108801090'
 const policies = [
@@ -75,7 +76,91 @@ function ContactCTA({ text = 'Talk to our team' }: { text?: string }) { return <
 
 export function SupportPage() { return <><PageHero label="HERE FOR THE JOURNEY" title="A little help goes a long way." intro="From first questions to the finishing touches, we're here to help you travel with confidence."/><section className="section wrap support-layout"><div><span className="eyebrow">BEFORE YOU GO</span><h2>Good questions.<br/>Clear answers.</h2><p>Find a little clarity for the road ahead. For anything specific, our team is just a message away.</p><ContactCTA text="Chat on WhatsApp"/></div><div className="detail-questions support-faq">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></section><section className="inner-cta"><div className="wrap"><span className="eyebrow light">STILL NEED A HAND?</span><h2>Let&apos;s figure it out<br/>together.</h2><p>For booking assistance or a new trip, speak directly with our team.</p><ContactCTA text="WhatsApp +91 8108801090"/></div></section></> }
 
-export function ContactPage() { return <><PageHero label="LET’S TALK TRAVEL" title="Where can we take you?" intro="A great journey starts with a conversation. Tell us where you want to go and we'll help with the details."/><section className="section wrap contact-layout"><div><span className="eyebrow">SAY HELLO</span><h2>Let&apos;s plan something memorable.</h2><p>Whether you have every detail mapped out or just a feeling you want to follow, we&apos;re here to help.</p><div className="contact-actions"><ContactCTA text="WhatsApp +91 8108801090"/><EnquiryButton enquiryContext="contact or travel enquiry" className="btn btn-primary">Send an enquiry <ArrowRight size={16}/></EnquiryButton></div><p className="contact-hint">For a helpful starting point, share your destination, travel dates and number of travellers.</p><address className="contact-official"><a href="tel:+918108801090">+91 8108801090</a><a href="mailto:justtravelthreesixty@gmail.com">justtravelthreesixty@gmail.com</a><span>4086, Rustomjee Eaze Zone Mall, Malad, Sunder Nagar, Malad West, Mumbai, Maharashtra 400064, India.</span><a href="https://maps.google.com/?q=4086+Rustomjee+Eaze+Zone+Mall+Malad+West+Mumbai+400064" target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowRight size={16}/></a></address></div><aside className="contact-panel"><span className="eyebrow">OUR OFFICE</span><h3>Visit JustTravel360.</h3><p>4086, Rustomjee Eaze Zone Mall, Malad, Sunder Nagar, Malad West, Mumbai, Maharashtra 400064, India.</p><iframe title="JustTravel360 office location" src="https://maps.google.com/maps?q=4086%20Rustomjee%20Eaze%20Zone%20Mall%20Malad%20West%20Mumbai%20400064&output=embed" width="100%" height="260" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/><a href="https://instagram.com/justtravel360?utm_source=qr&dmpr=MTV3ejJ4ZGlmMmx3aQ==" target="_blank" rel="noopener noreferrer" className="text-link">Find us on Instagram <ArrowRight size={16}/></a><Link href="/support" className="text-link">Visit the help centre <ArrowRight size={16}/></Link></aside></section></> }
+export function ContactPage() {
+  const travelBenefits = [
+    { title: 'Tailor-Made Holidays', description: 'Trips designed around your interests and budget.', Icon: Compass },
+    { title: 'Expert Guidance', description: 'Personal assistance from experienced travel specialists.', Icon: HeartHandshake },
+    { title: 'Hassle-Free Planning', description: 'Flights, stays, sightseeing and visa assistance.', Icon: Sparkles },
+    { title: 'Dedicated Support', description: "We're here to support you throughout your journey.", Icon: MessageCircle },
+  ]
+  const officeAddress = '4086, Rustomjee Eaze Zone Mall, Malad, Sunder Nagar, Malad West, Mumbai, Maharashtra 400064, India.'
+  const directionsUrl = 'https://maps.google.com/?q=4086+Rustomjee+Eaze+Zone+Mall+Malad+West+Mumbai+400064'
+
+  return <div className="jt-contact-page">
+    <section className="jt-contact-hero" aria-labelledby="contact-heading">
+      <div className="wrap jt-contact-hero-grid">
+        <div className="jt-contact-hero-copy">
+          <span className="eyebrow">YOUR TRAVEL DREAMS. OUR EXPERTISE.</span>
+          <h1 id="contact-heading">LET&apos;S MAKE YOUR NEXT HOLIDAY HAPPEN!</h1>
+          <p className="jt-contact-intro">Every traveller is different, and so should be every holiday. From family getaways and romantic escapes to international adventures, we create personalised travel experiences tailored to your preferences, budget and travel style.</p>
+          <div className="jt-contact-actions">
+            <EnquiryButton enquiryContext="planning your next holiday" whatsappNumber="917039673096" className="btn btn-primary jt-contact-plan-button">PLAN MY TRIP <ArrowRight size={17}/></EnquiryButton>
+            <a className="jt-contact-whatsapp" href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div className="jt-contact-hero-image">
+          <Image src="/home-hero-couple.png" alt="A couple walking together along a quiet beach at sunset" fill priority sizes="(max-width: 900px) 100vw, 50vw"/>
+          <div className="jt-contact-image-caption"><span>MADE FOR YOUR KIND OF HOLIDAY</span><strong>From first idea<br/>to the journey home.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="jt-contact-benefits" aria-labelledby="contact-benefits-heading">
+      <div className="wrap">
+        <div className="jt-contact-section-heading">
+          <span className="eyebrow">TRAVEL, THOUGHTFULLY ARRANGED</span>
+          <h2 id="contact-benefits-heading">WHY TRAVEL WITH JUSTTRAVEL360?</h2>
+        </div>
+        <div className="jt-contact-benefit-grid">
+          {travelBenefits.map(({ title, description, Icon }) => <article className="jt-contact-benefit" key={title}>
+            <Icon aria-hidden="true" size={25}/>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="jt-contact-connect section" id="lets-connect" aria-labelledby="lets-connect-heading">
+      <div className="wrap jt-contact-connect-grid">
+        <div className="jt-contact-details">
+          <span className="eyebrow">LET&apos;S CONNECT</span>
+          <h2 id="lets-connect-heading">Your plans start with a conversation.</h2>
+          <p>Have a destination in mind? Or need help finding one? Tell us your travel plans, and we&apos;ll help make them happen.</p>
+          <div className="jt-contact-methods">
+            <div className="jt-contact-method">
+              <span className="jt-contact-method-icon"><Phone aria-hidden="true" size={19}/></span>
+              <span><small>CALL / WHATSAPP</small><strong>+91 7039673096</strong></span>
+              <div className="jt-contact-method-actions"><a href="tel:+917039673096">Call</a><a className="jt-contact-method-chat" href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+            </div>
+            <a className="jt-contact-method" href="mailto:justtravelthreesixty@gmail.com">
+              <span className="jt-contact-method-icon"><Mail aria-hidden="true" size={19}/></span>
+              <span><small>EMAIL</small><strong>justtravelthreesixty@gmail.com</strong></span>
+              <ArrowRight aria-hidden="true" size={18}/>
+            </a>
+          </div>
+          <Link href="/support" className="jt-contact-help-link">Need a little help first? Visit our help centre <ArrowRight size={16}/></Link>
+        </div>
+        <article className="jt-contact-office">
+          <div className="jt-contact-office-image jt-contact-office-map"><iframe title="Map showing JustTravel360’s office in Malad West, Mumbai" src="https://maps.google.com/maps?q=4086%20Rustomjee%20Eaze%20Zone%20Mall%20Malad%20West%20Mumbai%20400064&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>
+          <div className="jt-contact-office-copy">
+            <span className="eyebrow">VISIT OUR OFFICE</span>
+            <h3>Say hello in Mumbai.</h3>
+            <address>{officeAddress}</address>
+            <a className="jt-contact-directions" href={directionsUrl} target="_blank" rel="noopener noreferrer"><MapPin aria-hidden="true" size={17}/> Open in Google Maps <ArrowRight size={16}/></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section className="jt-contact-final" aria-labelledby="contact-final-heading">
+      <div className="wrap jt-contact-final-inner">
+        <div><span className="eyebrow">LET&apos;S GET YOU GOING</span><h2 id="contact-final-heading">YOUR NEXT ADVENTURE STARTS WITH A CONVERSATION.</h2><p>Not sure where to go? Let&apos;s find the perfect destination together.</p></div>
+        <EnquiryButton enquiryContext="planning your next holiday" whatsappNumber="917039673096" className="btn btn-primary jt-contact-plan-button">PLAN MY TRIP <ArrowRight size={17}/></EnquiryButton>
+      </div>
+    </section>
+  </div>
+}
 
 export function AboutPage() { return <><PageHero label="OUR STORY" title="We build through travel." intro="Travel is about more than where you go. It's about what you bring back."/><section className="section wrap story-editorial" id="philosophy"><div className="story-editorial-image" role="img" aria-label="Mountain landscape"/><div><span className="eyebrow">OUR PHILOSOPHY</span><h2>Go further.<br/>Feel more.</h2><p>At JustTravel360, we believe a journey is made of more than destinations. It&apos;s the people you meet, the unexpected moments and the stories that stay long after you get home.</p><p>Our approach is simple: thoughtful journeys, meaningful connection and honest information to help travellers explore with confidence.</p><Link href="/trips" className="text-link">Find your journey <ArrowRight size={16}/></Link></div></section><section className="values-section"><div className="wrap"><span className="eyebrow">WHAT GUIDES US</span><h2>Travel with a little more meaning.</h2><div className="values-grid"><div><Compass/><h3>Curiosity first</h3><p>Go beyond the familiar and discover a place in your own way.</p></div><div><HeartHandshake/><h3>People matter</h3><p>Thoughtful support and meaningful connections make the journey.</p></div><div><Sparkles/><h3>Details with purpose</h3><p>Plan with care so there is more room for the moments that matter.</p></div></div></div></section><section className="inner-cta"><div className="wrap"><span className="eyebrow light">THE WORLD IS WAITING</span><h2>Let&apos;s make a story<br/>worth telling.</h2><Link href="/contact" className="btn btn-primary">Plan a trip <ArrowRight size={16}/></Link></div></section></> }
 

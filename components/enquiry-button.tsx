@@ -5,7 +5,7 @@ import { ArrowRight, MessageCircle, X } from 'lucide-react'
 
 const holidayTypes = ['Family Holiday', 'Honeymoon', 'Fixed Departure', 'Domestic Holiday', 'International Holiday', 'Customised Holiday'] as const
 
-export function EnquiryButton({ children, destination = '', holidayType, enquiryContext, className = 'btn btn-primary', autoOpenDelay, hideTrigger = false }: { children: React.ReactNode; destination?: string; holidayType?: string; enquiryContext?: string; className?: string; autoOpenDelay?: number; hideTrigger?: boolean }) {
+export function EnquiryButton({ children, destination = '', holidayType, enquiryContext, className = 'btn btn-primary', autoOpenDelay, hideTrigger = false, whatsappNumber = '917039673096' }: { children: React.ReactNode; destination?: string; holidayType?: string; enquiryContext?: string; className?: string; autoOpenDelay?: number; hideTrigger?: boolean; whatsappNumber?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const descriptionId = useId()
@@ -44,7 +44,7 @@ export function EnquiryButton({ children, destination = '', holidayType, enquiry
       `Approximate budget: ${form.get('budget') || 'Not specified'}`,
       `Additional requirements: ${form.get('ideas') || 'None'}`,
     ].join('\n')
-    const url = `https://wa.me/918108801090?text=${encodeURIComponent(message)}`
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
     setWhatsappUrl(url)
     setSubmitted(true)
     window.open(url, '_blank', 'noopener,noreferrer')
