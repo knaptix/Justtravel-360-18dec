@@ -155,3 +155,16 @@ input, textarea, select, button {
 @media (max-width: 1200px) { .header-inner { min-height: 82px; padding-inline: 28px; } .desktop-nav, .header-actions { display: none; } .mobile-navigation { display: block; margin-left: auto; } }
 @media (max-width: 700px) { .header-topbar-inner { min-height: 32px; padding-inline: 16px; } .header-topbar { min-height: 32px; } .header-quote { gap: 9px; } .header-quote-label, .header-support { display: none; } .header-quote-text { overflow: hidden; max-width: calc(100vw - 70px); text-overflow: ellipsis; font-size: 10px; } .header-inner { min-height: 72px; padding-inline: 16px; } .brand-logo { width: min(220px, 58vw); height: auto; flex-basis: min(220px, 58vw); } .brand-logo img { width: 100%; top: auto; } }
 @media (prefers-reduced-motion: reduce) { .desktop-nav > a, .desktop-nav > a::after, .nav-dropdown-trigger, .nav-dropdown-trigger svg, .nav-dropdown-panel a, .header-support a, .header-cta { transition: none; } }
+
+.footer { background: var(--pale); color: var(--ink); }
+.footer h2, .footer h3, .footer a { color: var(--ink); }
+.footer h2 { font-size: clamp(30px, 3vw, 38px); }
+.footer h3 { font-size: 12px; }
+.footer-intro { max-width: 420px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.footer-grid a, .footer-contact-details a { font-size: 14px; line-height: 1.7; }
+.footer-contact-details a span { color: var(--ocean); font-size: 11px; }
+.footer-bottom { color: var(--muted); font-size: 12px; }
+.footer-top, .footer-grid, .footer-contact, .footer-contact-details { border-color: var(--line); }
+.footer .footer-brand { background: var(--paper); }
+.footer a:hover { color: var(--ocean); }
+@media(max-width:600px){.footer h2{font-size:30px}.footer h3{font-size:12px}.footer-intro{font-size:15px}.footer-grid a,.footer-contact-details a{font-size:14px}}
