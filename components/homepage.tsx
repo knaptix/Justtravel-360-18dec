@@ -4,6 +4,7 @@ import { EnquiryButton } from '@/components/enquiry-button'
 import { HotelEnquiryForm } from '@/components/hotel-enquiry-form'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { CuratedPackages } from '@/components/curated-packages'
+import { CountUpStat } from '@/components/count-up-stat'
 import type { getCompanyStats, getTrips } from '@/lib/cms'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
@@ -74,7 +75,7 @@ export function Homepage({ trips, companyStats }: { trips: Trips; companyStats: 
 
     <CuratedPackages trips={trips.filter(({ data }) => data.featured)}/>
 
-    {companyStats && <section className="jt-numbers" aria-labelledby="jt-numbers-title"><div className="jt-numbers-inner wrap"><div className="jt-numbers-collage" role="group" aria-label="Travel moments from journeys planned by JustTravel360">{companyStoryPhotos.map(({ src, alt }) => <div key={src} className="jt-numbers-photo" role="img" aria-label={alt} style={{ backgroundImage: `url(${src})` }}/>)}</div><div className="jt-numbers-copy"><span className="jt-eyebrow">{companyStats.data.eyebrow}</span><h2 id="jt-numbers-title" aria-label={`${companyStats.data.heading} ${companyStats.data.highlightedHeading}`}>{companyStats.data.heading}{' '}<em>{companyStats.data.highlightedHeading}</em></h2><p>{companyStats.data.description}</p><div className="jt-numbers-grid">{companyStats.data.stats.map(({ value, label }) => <div className="jt-number" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div></div></section>}
+    {companyStats && <section className="jt-numbers" aria-labelledby="jt-numbers-title"><div className="jt-numbers-inner wrap"><div className="jt-numbers-collage" role="group" aria-label="Travel moments from journeys planned by JustTravel360">{companyStoryPhotos.map(({ src, alt }) => <div key={src} className="jt-numbers-photo" role="img" aria-label={alt} style={{ backgroundImage: `url(${src})` }}/>)}</div><div className="jt-numbers-copy"><span className="jt-eyebrow">{companyStats.data.eyebrow}</span><h2 id="jt-numbers-title" aria-label={`${companyStats.data.heading} ${companyStats.data.highlightedHeading}`}>{companyStats.data.heading}{' '}<em>{companyStats.data.highlightedHeading}</em></h2><p>{companyStats.data.description}</p><div className="jt-numbers-grid">{companyStats.data.stats.map(({ value, label }) => <div className="jt-number" key={label}><CountUpStat value={value} label={label}/><span>{label}</span></div>)}</div></div></div></section>}
 
     <section className="jt-section jt-specialties wrap" aria-labelledby="specialties-title">
       <div className="jt-section-heading"><div><span className="jt-eyebrow">OUR SPECIALITIES</span><h2 id="specialties-title">Travel experiences<br/>designed around you.</h2></div><p>Every traveller has a different reason to explore. We specialise in creating journeys that match your expectations.</p></div>
