@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { motion, useReducedMotion, useScroll } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 
 const revealTargets = [
@@ -9,10 +10,16 @@ const revealTargets = [
   'main .journey-process-steps > div', 'main .faq-section details',
   'main .values-grid > div', 'main .experience-list > a',
   'main .gallery-item', 'main .policy-cards > a',
+  'main .service-page > section', 'main .jt-specialty-card', 'main .jt-benefit',
+  'main .jt-destination-card', 'main .jt-services-list > a', 'main .jt-hotel-visuals',
+  'main .jt-hotel-form', 'main .jt-inspiration-card', 'main .jt-final > .wrap',
+  'main .inner-cta > .wrap',
 ].join(', ')
 
 export function SiteMotion() {
   const pathname = usePathname()
+  const reduceMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll()
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -45,5 +52,9 @@ export function SiteMotion() {
     }
   }, [pathname])
 
-  return null
+  return <motion.div
+    className="reading-progress"
+    aria-hidden="true"
+    style={{ scaleX: reduceMotion ? 0 : scrollYProgress }}
+  />
 }

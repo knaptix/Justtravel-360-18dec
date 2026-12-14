@@ -9,6 +9,7 @@ import { Gallery } from '@/components/gallery'
 import { BookingPreview } from '@/components/booking-preview'
 import { DeparturesPage, FlightsVisaPage, HotelsPage, PackagesPage, SpecialityPage } from '@/components/service-pages'
 import '../../service-pages.css'
+import '../../hotel-enquiry.css'
 import type { Metadata } from 'next'
 
 const seoPages: Record<string, { title: string; description: string }> = {

@@ -1,0 +1,27 @@
+.jt-hotel-form{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,32px);border:1px solid var(--line);background:var(--sand);color:var(--ink)}
+.jt-hotel-form-heading h3{margin:8px 0;font-size:clamp(23px,2vw,28px)}
+.jt-hotel-form-heading p,.jt-form-consent,.jt-form-status{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.jt-hotel-form label{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--ink);font-size:13px;font-weight:700}
+.jt-hotel-form input,.jt-hotel-form select,.jt-hotel-form textarea{width:100%;min-width:0;min-height:48px;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;transition:border-color .2s ease,box-shadow .2s ease}
+.jt-hotel-form textarea{min-height:100px;resize:vertical}
+.jt-hotel-form input::placeholder,.jt-hotel-form textarea::placeholder{color:#8593a0}
+.jt-hotel-form input:focus-visible,.jt-hotel-form select:focus-visible,.jt-hotel-form textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--ocean) 28%,transparent);outline-offset:2px;border-color:var(--ocean)}
+.jt-form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+.jt-form-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px;padding:0;list-style:none}
+.jt-form-progress li{display:flex;align-items:center;gap:9px;min-width:0;color:var(--muted);font-size:12px;font-weight:700}
+.jt-form-progress li>span:first-child{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;font-size:11px}
+.jt-form-progress li[aria-current=step]{color:var(--ocean)}
+.jt-form-progress li[aria-current=step]>span:first-child,.jt-form-progress li.is-complete>span:first-child{border-color:var(--ocean);background:var(--ocean);color:var(--paper)}
+.jt-form-step{display:flex;flex-direction:column;gap:16px;min-height:210px}
+.jt-form-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.jt-form-actions .jt-button,.jt-form-back{min-height:48px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:4px;font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:transform .22s ease,background-color .22s ease,color .22s ease,border-color .22s ease}
+.jt-form-actions .jt-button{background:var(--ocean);color:var(--paper)}
+.jt-form-actions .jt-button:hover:not(:disabled){transform:translateY(-2px);background:var(--ink)}
+.jt-form-actions button:disabled{cursor:wait;opacity:.65}
+.jt-form-back{border-color:var(--line);background:var(--paper);color:var(--ink)}
+.jt-form-back:hover:not(:disabled){transform:translateY(-2px);border-color:var(--ocean);color:var(--ocean)}
+.jt-form-consent{font-size:12px}
+.jt-form-status{color:var(--ocean);font-weight:700}
+.jt-form-status a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.jt-hotel-form{padding:20px}.jt-form-progress{gap:4px}.jt-form-progress li{flex-direction:column;align-items:flex-start;gap:5px;font-size:10px}.jt-form-step{min-height:250px}.jt-form-row{gap:9px}.jt-form-actions .jt-button{flex:1}}
+@media(prefers-reduced-motion:reduce){.jt-hotel-form input,.jt-hotel-form select,.jt-hotel-form textarea,.jt-form-progress li,.jt-form-actions .jt-button,.jt-form-back{transition:none}.jt-form-actions .jt-button:hover,.jt-form-back:hover{transform:none}}
