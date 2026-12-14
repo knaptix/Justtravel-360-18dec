@@ -138,7 +138,6 @@ export function ContactPage() {
               <ArrowRight aria-hidden="true" size={18}/>
             </a>
           </div>
-          <Link href="/support" className="jt-contact-help-link">Need a little help first? Visit our help centre <ArrowRight size={16}/></Link>
         </div>
         <article className="jt-contact-office">
           <div className="jt-contact-office-image jt-contact-office-map"><iframe title="Map showing JustTravel360’s office in Malad West, Mumbai" src="https://maps.google.com/maps?q=4086%20Rustomjee%20Eaze%20Zone%20Mall%20Malad%20West%20Mumbai%20400064&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>
