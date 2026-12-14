@@ -99,7 +99,7 @@ export function ContactPage() {
           </div>
         </div>
         <div className="jt-contact-hero-image">
-          <Image src="/home-hero-couple.png" alt="A couple walking together along a quiet beach at sunset" fill priority sizes="(max-width: 900px) 100vw, 50vw"/>
+          <Image src="/home-hero-haveli.png" alt="An Indian family exploring a historic haveli courtyard in Jaipur" fill priority sizes="(max-width: 900px) 100vw, 50vw"/>
         </div>
       </div>
     </section>

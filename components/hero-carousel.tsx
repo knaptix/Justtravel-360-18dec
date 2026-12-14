@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 const slides = [
   { src: '/home-hero-family.png', label: 'A family taking in a mountain lake in Kashmir' },
-  { src: '/home-hero-couple.png', label: 'A couple walking together on a quiet tropical beach' },
+  { src: '/home-hero-haveli.png', label: 'An Indian family exploring a historic haveli courtyard in Jaipur' },
   { src: '/home-hero-group.png', label: 'A small group of travellers photographing a Himalayan valley' },
 ]
 

@@ -13,7 +13,7 @@ type CompanyStats = NonNullable<Awaited<ReturnType<typeof getCompanyStats>>>
 type DestinationHighlights = Awaited<ReturnType<typeof getDestinationHighlights>>
 
 const companyStoryPhotos = [
-  { src: '/home-hero-couple.png', alt: 'A couple enjoying a trip together' },
+  { src: '/home-hero-haveli.png', alt: 'An Indian family exploring a historic haveli courtyard in Jaipur' },
   { src: '/trip-singapore.png', alt: 'A city landmark on a Singapore journey' },
   { src: '/trip-andaman-havelock.png', alt: 'Island scenery from an Andaman escape' },
   { src: '/bali-coast.png', alt: 'A tropical coastline in Bali' },
