@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { EnquiryButton } from '@/components/enquiry-button'
 import { TravelEnquiryForm } from '@/components/travel-enquiry-form'
@@ -99,9 +98,7 @@ export function ContactPage() {
             <a className="jt-contact-whatsapp" href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> Chat on WhatsApp</a>
           </div>
         </div>
-        <div className="jt-contact-hero-image">
-          <Image src="/home-hero-haveli.png" alt="An Indian family exploring a historic haveli courtyard in Jaipur" fill priority sizes="(max-width: 900px) 100vw, 50vw"/>
-        </div>
+
       </div>
     </section>
 
