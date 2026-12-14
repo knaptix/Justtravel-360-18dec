@@ -100,7 +100,6 @@ export function ContactPage() {
         </div>
         <div className="jt-contact-hero-image">
           <Image src="/home-hero-couple.png" alt="A couple walking together along a quiet beach at sunset" fill priority sizes="(max-width: 900px) 100vw, 50vw"/>
-          <div className="jt-contact-image-caption"><span>MADE FOR YOUR KIND OF HOLIDAY</span><strong>From first idea<br/>to the journey home.</strong></div>
         </div>
       </div>
     </section>
