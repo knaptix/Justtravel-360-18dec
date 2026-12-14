@@ -10,7 +10,7 @@ const revealTargets = [
   'main .journey-process-steps > div', 'main .faq-section details',
   'main .values-grid > div', 'main .experience-list > a',
   'main .gallery-item', 'main .policy-cards > a',
-  'main .service-page > section', 'main .jt-specialty-card', 'main .jt-benefit',
+  'main .service-page > section', 'main .jt-specialty-card', 'main .jt-benefit', 'main .jt-proof-feature',
   'main .jt-destination-card', 'main .jt-services-list > a', 'main .jt-hotel-visuals',
   'main .jt-hotel-form', 'main .jt-inspiration-card', 'main .jt-final > .wrap',
   'main .inner-cta > .wrap',

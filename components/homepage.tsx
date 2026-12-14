@@ -1,10 +1,11 @@
 import Link from 'next/link'
-import { ArrowRight, BadgeCheck, Compass, Heart, Hotel, MapPin, Plane, ShieldCheck, Sparkles, UsersRound } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Compass, Heart, Hotel, MapPin, UsersRound } from 'lucide-react'
 import { EnquiryButton } from '@/components/enquiry-button'
 import { HotelEnquiryForm } from '@/components/hotel-enquiry-form'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { CuratedPackages } from '@/components/curated-packages'
 import { CountUpStat } from '@/components/count-up-stat'
+import { TravelBenefitsExperience } from '@/components/travel-benefits-experience'
 import type { getCompanyStats, getTrips } from '@/lib/cms'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
@@ -30,14 +31,6 @@ const specialties = [
   { title: 'Honeymoon holidays', headline: 'Your new beginning deserves something special.', text: 'Romantic destinations, handpicked stays and thoughtful details made personal.', image: '/bali-coast.png', icon: Heart },
   { title: 'Fixed departure tours', headline: 'Explore more. Travel together.', text: 'Planned group journeys with coordinated arrangements and dedicated assistance.', image: '/trip-singapore.png', icon: Compass },
 ]
-const benefits = [
-  [UsersRound, 'Family holiday specialists', 'Comfort and memorable experiences for every generation.'],
-  [Heart, 'Honeymoon planning expertise', 'Personal touches for a celebration that feels like yours.'],
-  [Compass, 'Curated group departures', 'Organised itineraries and coordinated travel assistance.'],
-  [Sparkles, 'Personalised travel solutions', 'Recommendations shaped around your needs and budget.'],
-  [Plane, 'Complete travel assistance', 'Hotels, flights, visas, transfers and more in one place.'],
-  [ShieldCheck, 'Clear pricing, human support', 'Transparent quotations and a real team to help you.'],
-] as const
 const destinations = [
   ['Kashmir', 'Alpine landscapes and memorable family escapes.', '/kashmir.png'],
   ['Bali', 'Island days, lush scenery and intimate stays.', '/bali-coast.png'],
@@ -82,7 +75,7 @@ export function Homepage({ trips, companyStats }: { trips: Trips; companyStats: 
       <div className="jt-specialty-grid">{specialties.map(({ title, headline, text, image, icon: Icon }) => <article className="jt-specialty-card" key={title} id={title.toLowerCase().replaceAll(' ', '-')}><div className="jt-card-image" style={{ backgroundImage: `url(${image})` }} role="img" aria-label={title}/><div className="jt-specialty-body"><span className="jt-card-kicker"><Icon size={16}/>{title}</span><h3>{headline}</h3><p>{text}</p><Link href="/contact">Explore {title.toLowerCase()} <ArrowRight size={16}/></Link></div></article>)}</div>
     </section>
 
-    <section className="jt-proof-section"><div className="wrap"><div className="jt-section-heading"><div><span className="jt-eyebrow">WHY JUSTTRAVEL360?</span><h2>More than a booking.<br/>A partner you can rely on.</h2></div><p>Thoughtful planning, clear communication and dependable human support from the first conversation.</p></div><div className="jt-benefits-grid">{benefits.map(([Icon, title, description])=><article className="jt-benefit" key={title}><span><Icon size={21}/></span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></div></section>
+    <TravelBenefitsExperience/>
 
     <section className="jt-departures"><div className="wrap jt-departures-inner"><div><span className="jt-eyebrow">UPCOMING FIXED DEPARTURES</span><h2>Your next adventure<br/>has a date.</h2><p>Join curated group departures and discover incredible destinations with like-minded travellers. Departure details are shared only after they are confirmed by our team.</p><Link className="jt-button jt-button-navy" href="/departures">Explore all group departures <ArrowRight size={17}/></Link></div><div className="jt-departure-status"><span className="jt-status-icon"><Compass size={25}/></span><span className="jt-eyebrow">TRAVEL TOGETHER</span><h3>{trips.length ? 'Let’s find the right journey for you.' : 'New journeys are being planned.'}</h3><p>There are no confirmed group departure dates to display right now. Ask our team about upcoming plans, destinations and current availability.</p><EnquiryButton destination="Fixed departure group tour" className="jt-text-link">Ask about upcoming departures <ArrowRight size={16}/></EnquiryButton></div></div></section>
 
