@@ -3,14 +3,17 @@
 import { useEffect, useRef, useState } from 'react'
 
 function parseStat(value: string) {
-  const match = value.match(/^([^\d]*)([\d,]+)(.*)$/)
+  const match = value.match(/^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$/)
   if (!match) return null
+
+  const decimalPlaces = match[2].split('.')[1]?.length ?? 0
 
   return {
     prefix: match[1],
     target: Number(match[2].replaceAll(',', '')),
     suffix: match[3],
     usesGrouping: match[2].includes(','),
+    decimalPlaces,
   }
 }
 
@@ -41,7 +44,9 @@ export function CountUpStat({ value, label }: { value: string; label: string }) 
       const animate = (now: number) => {
         const progress = Math.min((now - startedAt) / duration, 1)
         const easedProgress = 1 - (1 - progress) ** 4
-        setCount(Math.round(parsed.target * easedProgress))
+        setCount(parsed.decimalPlaces > 0
+          ? Number((parsed.target * easedProgress).toFixed(parsed.decimalPlaces))
+          : Math.round(parsed.target * easedProgress))
         if (progress < 1) frame = requestAnimationFrame(animate)
       }
       frame = requestAnimationFrame(animate)
@@ -57,8 +62,11 @@ export function CountUpStat({ value, label }: { value: string; label: string }) 
   if (!parsed) return <strong>{value}</strong>
 
   const displayedCount = count === null ? 0 : count
-  const formattedCount = parsed.usesGrouping
-    ? displayedCount.toLocaleString('en-US')
+  const formattedCount = parsed.usesGrouping || parsed.decimalPlaces > 0
+    ? displayedCount.toLocaleString('en-US', {
+      minimumFractionDigits: parsed.decimalPlaces,
+      maximumFractionDigits: parsed.decimalPlaces,
+    })
     : String(displayedCount)
 
   return (
