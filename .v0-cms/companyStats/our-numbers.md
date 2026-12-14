@@ -7,7 +7,7 @@ description: Thoughtful travel planning means more than choosing a destination. 
 stats:
   - value: "500+"
     label: Travel Partners
-  - value: "100k+"
+  - value: "1000+"
     label: Trips
   - value: "2,500+"
     label: Travellers/Month
