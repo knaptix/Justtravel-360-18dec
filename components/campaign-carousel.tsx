@@ -9,14 +9,16 @@ type Promotion = Awaited<ReturnType<typeof getPromotions>>[number]
 type Trip = Awaited<ReturnType<typeof getTrips>>[number]
 type HeroSlide = { destination: string; description: string; image: string }
 
+const heroBackgrounds = ['/home-hero-family.png', '/bali-coast.png', '/home-hero-group.png', '/spiti.png']
+
 export function CampaignCarousel({ promotions, featuredTrips }: { promotions: Promotion[]; featuredTrips: Trip[] }) {
   const [activeSlide, setActiveSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 
   const slides: HeroSlide[] = promotions.length
-    ? promotions.map(({ data }) => ({ destination: data.destination, description: data.description, image: data.image }))
-    : featuredTrips.slice(0, 4).map(({ data }) => ({ destination: data.location, description: data.description, image: data.image }))
-  const heroSlides = slides.length ? slides : [{ destination: 'Kashmir, India', description: 'Find the places, people and moments that make a journey unforgettable.', image: '/home-hero-family.png' }]
+    ? promotions.map(({ data }, index) => ({ destination: data.destination, description: data.description, image: heroBackgrounds[index % heroBackgrounds.length] }))
+    : featuredTrips.slice(0, 4).map(({ data }, index) => ({ destination: data.location, description: data.description, image: heroBackgrounds[index % heroBackgrounds.length] }))
+  const heroSlides = slides.length ? slides : [{ destination: 'Kashmir, India', description: 'Find the places, people and moments that make a journey unforgettable.', image: heroBackgrounds[0] }]
 
   useEffect(() => {
     if (isPaused || heroSlides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
