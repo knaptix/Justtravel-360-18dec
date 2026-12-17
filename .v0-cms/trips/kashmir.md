@@ -8,4 +8,5 @@ image: /trip-kashmir-winter.png
 description: Slow mornings, snow-dusted mountains and unforgettable views.
 region: India
 status: published
+featured: true
 ---
