@@ -8,13 +8,15 @@ import { CuratedPackages } from '@/components/curated-packages'
 import { FixedDepartures } from '@/components/fixed-departures'
 import { JournalSection } from '@/components/journal-section'
 import { TravelBenefitsExperience } from '@/components/travel-benefits-experience'
-import type { getDestinationHighlights, getJournalStories, getPromotions, getTrips, getUpcomingDepartures } from '@/lib/cms'
+import type { getDestinationHighlights, getJournalStories, getPromotions, getReviews, getTrips, getUpcomingDepartures } from '@/lib/cms'
+import { CustomerReviews } from '@/components/customer-reviews'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
 type Destinations = Awaited<ReturnType<typeof getDestinationHighlights>>
 type Promotions = Awaited<ReturnType<typeof getPromotions>>
 type Departures = Awaited<ReturnType<typeof getUpcomingDepartures>>
 type JournalStories = Awaited<ReturnType<typeof getJournalStories>>
+type Reviews = Awaited<ReturnType<typeof getReviews>>
 
 const holidayTypes = [
   { title: 'Family holidays', image: '/home-hero-family.png', href: '/family-holidays', icon: UsersRound },
@@ -89,15 +91,13 @@ function WhyChooseSection() {
   return <section className="jt-why-intro"><div className="wrap jt-why-intro-inner"><div><span className="jt-eyebrow">WHY JUSTTRAVEL360</span><h2>More than booking a holiday.<br/><em>We&apos;re here for your journey.</em></h2></div><p>Thoughtful planning, clear quotations and human support help you make informed decisions from your first enquiry through your travel arrangements.</p></div><TravelBenefitsExperience/></section>
 }
 
-function ReviewsSection() {
-  return <section className="jt-reviews"><div className="wrap jt-reviews-inner"><div><span className="jt-eyebrow">REAL TRAVELLERS. REAL EXPERIENCES.</span><h2>Hear it from the people<br/>who travelled with us.</h2></div><div><p>Read current feedback on our Google Business Profile. We share reviews from the source so you can see the latest traveller experiences.</p><a href="https://www.google.com/search?q=JustTravel360+reviews" target="_blank" rel="noopener noreferrer" className="jt-text-link">Read verified Google reviews <ArrowRight size={16}/></a></div></div></section>
-}
+
 
 function FinalPlanningCTA() {
   return <section className="jt-final" aria-labelledby="jt-final-title"><div className="wrap"><span className="jt-eyebrow">ONE TRAVEL PARTNER FOR EVERY JOURNEY</span><h2 id="jt-final-title">Tell us where you want to go.<br/>We&apos;ll help you get there.</h2><p>Share a few details and our team will help you explore the right holiday options.</p><div className="jt-final-actions"><EnquiryButton destination="I would like help planning a holiday" className="jt-button jt-button-gold">Plan my holiday <ArrowRight size={17}/></EnquiryButton><a href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer" className="jt-button jt-button-outline">WhatsApp us <ArrowRight size={16}/></a></div></div></section>
 }
 
-export function Homepage({ trips, destinations, promotions, departures, journalStories }: { trips: Trips; destinations: Destinations; promotions: Promotions; departures: Departures; journalStories: JournalStories }) {
+export function Homepage({ trips, destinations, promotions, departures, journalStories, reviews }: { trips: Trips; destinations: Destinations; promotions: Promotions; departures: Departures; journalStories: JournalStories; reviews: Reviews }) {
   const featuredTrips = trips.filter(({ data }) => data.featured)
   const internationalTrips = featuredTrips.filter(({ data }) => data.region === 'International')
   const domesticTrips = featuredTrips.filter(({ data }) => data.region === 'India')
@@ -113,7 +113,7 @@ export function Homepage({ trips, destinations, promotions, departures, journalS
     <HotelEnquirySection/>
     <InspirationSection trips={trips}/>
     <WhyChooseSection/>
-    <ReviewsSection/>
+    <CustomerReviews reviews={reviews}/>
     <JournalSection stories={journalStories}/>
     <FinalPlanningCTA/>
   </>

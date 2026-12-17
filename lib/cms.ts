@@ -31,6 +31,11 @@ export async function getUpcomingDepartures() {
     .sort((first, second) => first.data.departureDate.localeCompare(second.data.departureDate))
 }
 
+export async function getReviews() {
+  const collections = (await cms.getEntries('reviews')).filter(({ data }) => data.status === 'published')
+  return collections.flatMap(({ data }) => data.reviews)
+}
+
 export async function getJournalStories() {
   return (await cms.getEntries('journal'))
     .filter((story) => story.data.status === 'published')
