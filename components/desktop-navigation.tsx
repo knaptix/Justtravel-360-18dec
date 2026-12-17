@@ -55,7 +55,7 @@ export function DesktopNavigation() {
           aria-controls="explore-menu"
           onClick={() => setOpen((current) => !current)}
         >
-          Explore <ChevronDown size={15} aria-hidden="true" />
+          Holidays <ChevronDown size={15} aria-hidden="true" />
         </button>
         <AnimatePresence>
           {open && (

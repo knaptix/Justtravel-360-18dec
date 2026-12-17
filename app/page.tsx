@@ -1,9 +1,18 @@
 import { Header, Footer } from '@/components/site-shell'
 import { Homepage } from '@/components/homepage'
-import { getCompanyStats, getDestinationHighlights, getTrips } from '@/lib/cms'
+import { getDestinationHighlights, getJournalStories, getPromotions, getTrips, getUpcomingDepartures } from '@/lib/cms'
 import './homepage.css'
 
+export const revalidate = 300
+
 export default async function Home() {
-  const [trips, companyStats, destinations] = await Promise.all([getTrips(), getCompanyStats(), getDestinationHighlights()])
-  return <><Header/><main><Homepage trips={trips} companyStats={companyStats} destinations={destinations}/></main><Footer/></>
+  const [trips, destinations, promotions, departures, journalStories] = await Promise.all([
+    getTrips(),
+    getDestinationHighlights(),
+    getPromotions(),
+    getUpcomingDepartures(),
+    getJournalStories(),
+  ])
+
+  return <><Header/><main><Homepage trips={trips} destinations={destinations} promotions={promotions} departures={departures} journalStories={journalStories}/></main><Footer/></>
 }

@@ -43,8 +43,9 @@ export function MobileNavigation({ links }: { links: string[][] }) {
             ))}
           </nav>
           <div className="mobile-nav-bottom">
-            <EnquiryButton className="mobile-nav-cta">Plan a trip <ArrowRight size={18} aria-hidden="true" /></EnquiryButton>
+            <EnquiryButton className="mobile-nav-cta">Plan your holiday <ArrowRight size={18} aria-hidden="true" /></EnquiryButton>
             <div className="mobile-nav-utilities">
+              <a href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer">WhatsApp our team</a>
               <Link href="/booking" onClick={() => dialogRef.current?.close()}>Find booking</Link>
               <Link href="/support" onClick={() => dialogRef.current?.close()}>Help &amp; FAQs</Link>
               <Link href="/contact" onClick={() => dialogRef.current?.close()}>Contact us</Link>
