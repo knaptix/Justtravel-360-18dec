@@ -51,10 +51,10 @@ export function CuratedPackages({ trips, eyebrow = 'FEATURED HOLIDAYS', title = 
           </div>}
         </div>
       </div>
-      <div className="jt-curated-track" id={trackId} ref={trackRef} role="list" aria-label={`${eyebrow.toLowerCase()} packages`} tabIndex={0}>
+      <div className={`jt-curated-track${trips.length <= 2 ? ' jt-curated-track--featured' : ''}`} id={trackId} ref={trackRef} role="list" aria-label={`${eyebrow.toLowerCase()} packages`} tabIndex={0}>
         {trips.map(({ slug, data }, index) => (
           <Link key={slug} href={`/trips/${slug}`} className="jt-curated-card" role="listitem">
-            <Image src={data.image} alt="" fill priority={index === 0} sizes="(max-width: 600px) 82vw, (max-width: 900px) 45vw, 340px" className="jt-curated-image"/>
+            <Image src={data.image} alt="" fill priority={index === 0} sizes={trips.length <= 2 ? '(max-width: 600px) 82vw, (max-width: 1200px) 50vw, 680px' : '(max-width: 600px) 82vw, (max-width: 900px) 45vw, 340px'} className="jt-curated-image"/>
             <span className="jt-curated-tag">{data.category.split('·')[0].trim()}</span>
             <div className="jt-curated-copy">
               <span className="jt-curated-location">{data.location}</span>
