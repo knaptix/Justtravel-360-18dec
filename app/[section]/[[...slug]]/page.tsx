@@ -79,7 +79,7 @@ export default async function Inner({ params, searchParams }: { params: Promise<
   else if (section === 'plan') { const trips = await getTrips(); content = <BookingPreview trips={trips.map(({ slug, data }) => ({ slug, title: data.title }))} initialTrip={typeof query.trip === 'string' ? query.trip : undefined}/> }
   else if (section === 'about') content = <AboutPage/>
   else if (section === 'stories') content = <StoriesPage/>
-  else if (section === 'contact') content = <ContactPage/>
+  else if (section === 'contact') content = <ContactPage initialDestination={typeof query.destination === 'string' ? query.destination.slice(0, 120) : ''} initialTravelWindow={typeof query.month === 'string' ? query.month.slice(0, 60) : ''}/>
   else if (section === 'support' || section === 'faq') content = <SupportPage/>
   else if (section === 'policies') {
     if (slug[0] && !isPolicySlug(slug[0])) notFound()

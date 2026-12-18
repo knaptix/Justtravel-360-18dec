@@ -5,7 +5,7 @@ import { ArrowRight, MessageCircle } from 'lucide-react'
 
 const whatsappNumber = '917039673096'
 
-export function TravelEnquiryForm() {
+export function TravelEnquiryForm({ initialDestination = '', initialTravelWindow = '' }: { initialDestination?: string; initialTravelWindow?: string } = {}) {
   const [whatsappUrl, setWhatsappUrl] = useState('')
 
   function submitEnquiry(event: React.FormEvent<HTMLFormElement>) {
@@ -45,10 +45,10 @@ export function TravelEnquiryForm() {
             <input id="travel-email-address" name="emailAddress" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" />
           </label>
           <label htmlFor="travel-destination"><span>Destination <span aria-hidden="true">*</span></span>
-            <input id="travel-destination" name="destination" type="text" required maxLength={120} placeholder="Where would you like to go?" />
+            <input id="travel-destination" name="destination" type="text" defaultValue={initialDestination} required maxLength={120} placeholder="Where would you like to go?" />
           </label>
-          <label htmlFor="travel-date"><span>Travel Date <span aria-hidden="true">*</span></span>
-            <input id="travel-date" name="travelDate" type="date" required />
+          <label htmlFor="travel-date"><span>Travel Month or Dates <span aria-hidden="true">*</span></span>
+            <input id="travel-date" name="travelDate" type="text" defaultValue={initialTravelWindow} required maxLength={80} placeholder="Month, date range or flexible" />
           </label>
           <label htmlFor="travel-travellers"><span>Number of Travellers <span aria-hidden="true">*</span></span>
             <input id="travel-travellers" name="travellers" type="number" min="1" max="30" defaultValue="2" required />

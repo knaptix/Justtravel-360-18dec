@@ -40,17 +40,17 @@ const travelServices = [
 
 function DestinationDiscovery({ destinations }: { destinations: Destinations }) {
   const groups = [
-    { region: 'International', label: 'INTERNATIONAL HOLIDAYS', heading: 'Explore the world, your way.', description: 'From island stays to city breaks, find a journey that fits your pace and plans.' },
-    { region: 'India', label: 'DOMESTIC HOLIDAYS', heading: 'Beautiful journeys begin closer to home.', description: 'Discover India through mountain escapes, island breaks and rich local culture.' },
+    { region: 'International', label: 'INTERNATIONAL HOLIDAYS', heading: 'Explore the world, your way.' },
+    { region: 'India', label: 'DOMESTIC HOLIDAYS', heading: 'Beautiful journeys begin closer to home.' },
   ] as const
 
   return <section className="jt-destinations wrap" aria-labelledby="jt-destinations-title">
-    <div className="jt-section-heading"><div><span className="jt-eyebrow">DESTINATION DISCOVERY</span><h2 id="jt-destinations-title">Start with a place.<br/>Make it your own.</h2></div><p>Browse a few ideas by region, then explore the details that matter to your journey.</p></div>
+    <div className="jt-section-heading"><div><span className="jt-eyebrow">DESTINATION DISCOVERY</span><h2 id="jt-destinations-title">Start with a place.<br/>Make it your own.</h2></div></div>
     <div className="jt-destination-groups">{groups.map((group) => {
       const items = destinations.filter(({ data }) => data.region === group.region)
       if (!items.length) return null
       return <section className="jt-destination-group" key={group.region} aria-labelledby={`destination-${group.region.toLowerCase()}`}>
-        <div className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-${group.region.toLowerCase()}`}>{group.heading}</h3></div><p>{group.description}</p></div>
+        <div className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-${group.region.toLowerCase()}`}>{group.heading}</h3></div></div>
         <div className="jt-destination-grid">{items.map(({ slug, data }) => <Link href={`/destinations?region=${encodeURIComponent(group.region)}&destination=${encodeURIComponent(data.title)}`} className="jt-destination-card" key={slug} style={{ backgroundImage: `linear-gradient(0deg,rgba(20,45,70,.86) 0%,rgba(20,45,70,.24) 55%,rgba(20,45,70,0) 82%),url(${data.image})` }}><span>{data.title}</span><p>{data.description}</p><b>Explore destination <ArrowRight size={15}/></b></Link>)}</div>
       </section>
     })}</div>
@@ -105,8 +105,8 @@ export function Homepage({ trips, destinations, promotions, departures, journalS
   return <>
     <CampaignCarousel promotions={promotions} featuredTrips={featuredTrips}/>
     <FixedDepartures departures={departures}/>
-    <CuratedPackages trips={internationalTrips} eyebrow="INTERNATIONAL HOLIDAYS" title="Explore the world, your way." description="From island stays to bright city breaks, find a journey that fits your pace and plans." allHref="/trips?region=International" allLabel="View international holidays"/>
-    <CuratedPackages trips={domesticTrips} eyebrow="DOMESTIC HOLIDAYS" title="Beautiful journeys begin closer to home." description="Discover India through mountain escapes, island breaks and rich local culture." allHref="/trips?region=India" allLabel="View domestic holidays"/>
+    <CuratedPackages trips={internationalTrips} eyebrow="INTERNATIONAL HOLIDAYS" title="Explore the world, your way." allHref="/trips?region=International" allLabel="View international holidays"/>
+    <CuratedPackages trips={domesticTrips} eyebrow="DOMESTIC HOLIDAYS" title="Beautiful journeys begin closer to home." allHref="/trips?region=India" allLabel="View domestic holidays"/>
     <DestinationDiscovery destinations={destinations}/>
     <HolidayTypeSection/>
     <ServicesSection/>
