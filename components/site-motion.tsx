@@ -1,17 +1,17 @@
 'use client'
 
 import { useEffect } from 'react'
-import { motion, useReducedMotion, useScroll } from 'framer-motion'
+import { animate, motion, useReducedMotion, useScroll } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 
 const revealTargets = [
-  'main section h1', 'main section h2', 'main .section-heading > p',
+  'main section:not(.jt-destinations) h1', 'main section:not(.jt-destinations) h2', 'main .section-heading > p',
   'main .vibe-card', 'main .trip-card', 'main .benefit-card',
   'main .journey-process-steps > div', 'main .faq-section details',
   'main .values-grid > div', 'main .experience-list > a',
   'main .gallery-item', 'main .policy-cards > a',
   'main .service-page > section', 'main .jt-specialty-card', 'main .jt-benefit', 'main .jt-proof-feature',
-  'main .jt-destination-card', 'main .jt-services-list > a', 'main .jt-hotel-visuals',
+  'main .jt-services-list > a', 'main .jt-hotel-visuals',
   'main .jt-hotel-form', 'main .jt-inspiration-card', 'main .jt-final > .wrap',
   'main .inner-cta > .wrap',
 ].join(', ')
@@ -28,7 +28,14 @@ export function SiteMotion() {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.setAttribute('data-reveal', 'visible')
+          const siblings = entry.target.parentElement?.children
+          const siblingIndex = siblings ? Array.from(siblings).indexOf(entry.target) : 0
+          entry.target.removeAttribute('data-reveal')
+          animate(entry.target, { opacity: [0, 1], y: [24, 0] }, {
+            duration: 0.7,
+            delay: Math.min(siblingIndex, 4) * 0.07,
+            ease: [0.22, 1, 0.36, 1],
+          })
           observer.unobserve(entry.target)
         }
       }
@@ -38,8 +45,6 @@ export function SiteMotion() {
       document.querySelectorAll<HTMLElement>(revealTargets).forEach((element) => {
         if (element.getBoundingClientRect().top > window.innerHeight) {
           element.setAttribute('data-reveal', 'pending')
-          const siblings = element.parentElement?.children
-          if (siblings) element.style.setProperty('--reveal-delay', `${Math.min(Array.from(siblings).indexOf(element), 4) * 70}ms`)
           observer.observe(element)
         }
       })

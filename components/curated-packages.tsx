@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useId, useRef } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 type FeaturedTrip = {
   slug: string
@@ -18,12 +19,15 @@ type FeaturedTrip = {
   }
 }
 
+const MotionLink = motion.create(Link)
+
 function formatPrice(price: number) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price)
 }
 
 export function CuratedPackages({ trips, eyebrow = 'FEATURED HOLIDAYS', title = 'Journeys to look forward to.', description, allHref = '/trips', allLabel = 'View all packages' }: { trips: FeaturedTrip[]; eyebrow?: string; title?: string; description?: string; allHref?: string; allLabel?: string }) {
   const trackRef = useRef<HTMLDivElement>(null)
+  const reduceMotion = useReducedMotion()
   const trackId = useId()
   const headingId = useId()
 
@@ -41,7 +45,7 @@ export function CuratedPackages({ trips, eyebrow = 'FEATURED HOLIDAYS', title = 
 
   return <section className="jt-curated" aria-labelledby={headingId}>
     <div className="wrap">
-      <div className="jt-section-heading jt-curated-heading">
+      <motion.div className="jt-section-heading jt-curated-heading" initial={reduceMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}>
         <div><span className="jt-eyebrow">{eyebrow}</span><h2 id={headingId}>{title}</h2>{description && <p>{description}</p>}</div>
         <div className="jt-curated-actions">
           <Link href={allHref} className="jt-text-link">{allLabel} <ArrowRight size={16}/></Link>
@@ -50,10 +54,10 @@ export function CuratedPackages({ trips, eyebrow = 'FEATURED HOLIDAYS', title = 
             <button type="button" aria-label="Show more packages" aria-controls={trackId} onClick={() => scrollTrack(1)}><ChevronRight size={20}/></button>
           </div>}
         </div>
-      </div>
+      </motion.div>
       <div className={`jt-curated-track${trips.length <= 2 ? ' jt-curated-track--featured' : ''}`} id={trackId} ref={trackRef} role="list" aria-label={`${eyebrow.toLowerCase()} packages`} tabIndex={0}>
         {trips.map(({ slug, data }, index) => (
-          <Link key={slug} href={`/trips/${slug}`} className="jt-curated-card" role="listitem">
+          <MotionLink key={slug} href={`/trips/${slug}`} className="jt-curated-card" role="listitem" initial={reduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 0.62, delay: reduceMotion ? 0 : Math.min(index % 4, 3) * 0.08, ease: [0.22, 1, 0.36, 1] }} whileHover={reduceMotion ? undefined : { y: -5 }}>
             <Image src={data.image} alt="" fill priority={index === 0} sizes={trips.length <= 2 ? '(max-width: 600px) 82vw, (max-width: 1200px) 50vw, 680px' : '(max-width: 600px) 82vw, (max-width: 900px) 45vw, 340px'} className="jt-curated-image"/>
             <span className="jt-curated-tag">{data.category.split('·')[0].trim()}</span>
             <div className="jt-curated-copy">
@@ -63,7 +67,7 @@ export function CuratedPackages({ trips, eyebrow = 'FEATURED HOLIDAYS', title = 
               <div className="jt-curated-meta"><span>{data.duration}</span><span>{typeof data.price === 'number' ? `From ${formatPrice(data.price)} / person` : 'Ask for current pricing'}</span></div>
               <span className="jt-curated-view">View itinerary <ArrowRight size={15}/></span>
             </div>
-          </Link>
+          </MotionLink>
         ))}
       </div>
       <p className="jt-curated-note">Prices shown are indicative where listed. Confirm current pricing, inclusions and availability with our team before booking.</p>

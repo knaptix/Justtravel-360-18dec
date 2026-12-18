@@ -10,6 +10,7 @@ import { JournalSection } from '@/components/journal-section'
 import { TravelBenefitsExperience } from '@/components/travel-benefits-experience'
 import type { getDestinationHighlights, getJournalStories, getPromotions, getReviews, getTrips, getUpcomingDepartures } from '@/lib/cms'
 import { CustomerReviews } from '@/components/customer-reviews'
+import { DestinationCard, DiscoveryReveal } from '@/components/destination-motion'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
 type Destinations = Awaited<ReturnType<typeof getDestinationHighlights>>
@@ -45,16 +46,19 @@ function DestinationDiscovery({ destinations }: { destinations: Destinations }) 
   ] as const
 
   return <section className="jt-destinations wrap" aria-labelledby="jt-destinations-title">
-    <div className="jt-section-heading"><div><span className="jt-eyebrow">DESTINATION DISCOVERY</span><h2 id="jt-destinations-title">Start with a place.<br/>Make it your own.</h2></div></div>
+    <DiscoveryReveal className="jt-destinations-intro">
+      <div><span className="jt-eyebrow">DESTINATION DISCOVERY</span><h2 id="jt-destinations-title">Start with a place.{' '}Make it your own.</h2></div>
+      <p>Find the setting that speaks to you. We&apos;ll help turn it into a journey that feels entirely your own.</p>
+    </DiscoveryReveal>
     <div className="jt-destination-groups">{groups.map((group) => {
       const items = destinations.filter(({ data }) => data.region === group.region)
       if (!items.length) return null
       return <section className="jt-destination-group" key={group.region} aria-labelledby={`destination-${group.region.toLowerCase()}`}>
-        <div className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-${group.region.toLowerCase()}`}>{group.heading}</h3></div></div>
-        <div className="jt-destination-grid">{items.map(({ slug, data }) => <Link href={`/destinations?region=${encodeURIComponent(group.region)}&destination=${encodeURIComponent(data.title)}`} className="jt-destination-card" key={slug} style={{ backgroundImage: `linear-gradient(0deg,rgba(20,45,70,.86) 0%,rgba(20,45,70,.24) 55%,rgba(20,45,70,0) 82%),url(${data.image})` }}><span>{data.title}</span><p>{data.description}</p><b>Explore destination <ArrowRight size={15}/></b></Link>)}</div>
+        <DiscoveryReveal className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-${group.region.toLowerCase()}`}>{group.heading}</h3></div></DiscoveryReveal>
+        <div className="jt-destination-grid">{items.map(({ slug, data }, index) => <DestinationCard key={slug} href={`/destinations?region=${encodeURIComponent(group.region)}&destination=${encodeURIComponent(data.title)}`} title={data.title} description={data.description} image={data.image} index={index}/>)}</div>
       </section>
     })}</div>
-    <div className="jt-destination-more"><span>Already have a destination in mind? We can help shape a trip around it.</span><Link href="/destinations">Browse all destinations <ArrowRight size={16}/></Link></div>
+    <DiscoveryReveal className="jt-destination-more"><span>Already have a destination in mind? We can help shape a trip around it.</span><Link href="/destinations">Browse all destinations <ArrowRight size={16}/></Link></DiscoveryReveal>
   </section>
 }
 
