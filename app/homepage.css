@@ -268,6 +268,11 @@
 .jt-journal-copy h3 a:hover{color:var(--teal)}
 .jt-journal-copy>p{min-height:72px;color:var(--muted);font-size:13px}
 .jt-journal-copy>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line);font-size:11px}
+
+.jt-inspiration-card,.jt-destination-card,.jt-holiday-type,.jt-curated-card,.jt-review-card,.jt-specialty-card,.jt-benefit,.jt-departure-card,.jt-journal-card,.jt-services-list>a,.jt-hotel-form,.jt-hotel-photo,.jt-hotel-note,.jt-number{border-radius:20px;overflow:hidden}
+.jt-curated-card{border-radius:24px}
+.jt-review-card,.jt-hotel-form{border-radius:22px}
+
 .jt-journal-copy>div span,.jt-journal-copy>div a{display:inline-flex;align-items:center;gap:6px}
 .jt-journal-copy>div a{color:var(--forest);font-weight:750}
 .jt-journal-all{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:var(--forest);font-size:13px;font-weight:750}
