@@ -39,7 +39,7 @@ export function CampaignCarousel({ promotions, featuredTrips }: { promotions: Pr
     <div className="jt-travel-hero-shade" aria-hidden="true"/>
     <div className="jt-travel-hero-content">
       <h1><span>Memories</span><em>Over Miles</em></h1>
-      <p>Leave the planning to us. Focus on making memories that last.</p>
+      <p>Thoughtfully planned holidays, made for the moments you&apos;ll remember.</p>
     </div>
     <form className="jt-travel-search" action="/trips" method="get" role="search">
       <label className="jt-travel-search-field">
