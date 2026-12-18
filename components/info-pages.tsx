@@ -76,7 +76,7 @@ function ContactCTA({ text = 'Talk to our team' }: { text?: string }) { return <
 
 export function SupportPage() { return <><PageHero label="HERE FOR THE JOURNEY" title="A little help goes a long way." intro="From first questions to the finishing touches, we're here to help you travel with confidence."/><section className="section wrap support-layout"><div><span className="eyebrow">BEFORE YOU GO</span><h2>Good questions.<br/>Clear answers.</h2><p>Find a little clarity for the road ahead. For anything specific, our team is just a message away.</p><ContactCTA text="Chat on WhatsApp"/></div><div className="detail-questions support-faq">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></section><section className="inner-cta"><div className="wrap"><span className="eyebrow light">STILL NEED A HAND?</span><h2>Let&apos;s figure it out<br/>together.</h2><p>For booking assistance or a new trip, speak directly with our team.</p><ContactCTA text="WhatsApp +91 8108801090"/></div></section></> }
 
-export function ContactPage() {
+export function ContactPage({ initialDestination = '', initialTravelWindow = '' }: { initialDestination?: string; initialTravelWindow?: string } = {}) {
   const travelBenefits = [
     { title: 'Tailor-Made Holidays', description: 'Trips designed around your interests and budget.', Icon: Compass },
     { title: 'Expert Guidance', description: 'Personal assistance from experienced travel specialists.', Icon: HeartHandshake },
@@ -120,7 +120,7 @@ export function ContactPage() {
 
     <section className="jt-travel-enquiry section" aria-labelledby="travel-enquiry-heading">
       <div className="wrap">
-        <TravelEnquiryForm />
+        <TravelEnquiryForm initialDestination={initialDestination} initialTravelWindow={initialTravelWindow}/>
       </div>
     </section>
 

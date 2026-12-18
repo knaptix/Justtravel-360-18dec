@@ -10,6 +10,7 @@ import { JournalSection } from '@/components/journal-section'
 import { TravelBenefitsExperience } from '@/components/travel-benefits-experience'
 import type { getDestinationHighlights, getJournalStories, getPromotions, getReviews, getTrips, getUpcomingDepartures } from '@/lib/cms'
 import { CustomerReviews } from '@/components/customer-reviews'
+import { DestinationCard, DiscoveryReveal } from '@/components/destination-motion'
 
 type Trips = Awaited<ReturnType<typeof getTrips>>
 type Destinations = Awaited<ReturnType<typeof getDestinationHighlights>>
@@ -40,21 +41,24 @@ const travelServices = [
 
 function DestinationDiscovery({ destinations }: { destinations: Destinations }) {
   const groups = [
-    { region: 'International', label: 'INTERNATIONAL HOLIDAYS', heading: 'Explore the world, your way.', description: 'From island stays to city breaks, find a journey that fits your pace and plans.' },
-    { region: 'India', label: 'DOMESTIC HOLIDAYS', heading: 'Beautiful journeys begin closer to home.', description: 'Discover India through mountain escapes, island breaks and rich local culture.' },
+    { region: 'International', label: 'INTERNATIONAL HOLIDAYS', heading: 'Explore the world, your way.' },
+    { region: 'India', label: 'DOMESTIC HOLIDAYS', heading: 'Beautiful journeys begin closer to home.' },
   ] as const
 
   return <section className="jt-destinations wrap" aria-labelledby="jt-destinations-title">
-    <div className="jt-section-heading"><div><span className="jt-eyebrow">DESTINATION DISCOVERY</span><h2 id="jt-destinations-title">Start with a place.<br/>Make it your own.</h2></div><p>Browse a few ideas by region, then explore the details that matter to your journey.</p></div>
+    <DiscoveryReveal className="jt-destinations-intro">
+      <div><span className="jt-eyebrow">DESTINATION DISCOVERY</span><h2 id="jt-destinations-title">Start with a place.{' '}Make it your own.</h2></div>
+      <p>Find the setting that speaks to you. We&apos;ll help turn it into a journey that feels entirely your own.</p>
+    </DiscoveryReveal>
     <div className="jt-destination-groups">{groups.map((group) => {
       const items = destinations.filter(({ data }) => data.region === group.region)
       if (!items.length) return null
       return <section className="jt-destination-group" key={group.region} aria-labelledby={`destination-${group.region.toLowerCase()}`}>
-        <div className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-${group.region.toLowerCase()}`}>{group.heading}</h3></div><p>{group.description}</p></div>
-        <div className="jt-destination-grid">{items.map(({ slug, data }) => <Link href={`/destinations?region=${encodeURIComponent(group.region)}&destination=${encodeURIComponent(data.title)}`} className="jt-destination-card" key={slug} style={{ backgroundImage: `linear-gradient(0deg,rgba(20,45,70,.86) 0%,rgba(20,45,70,.24) 55%,rgba(20,45,70,0) 82%),url(${data.image})` }}><span>{data.title}</span><p>{data.description}</p><b>Explore destination <ArrowRight size={15}/></b></Link>)}</div>
+        <DiscoveryReveal className="jt-destination-group-heading"><div><span className="jt-eyebrow">{group.label}</span><h3 id={`destination-${group.region.toLowerCase()}`}>{group.heading}</h3></div></DiscoveryReveal>
+        <div className="jt-destination-grid">{items.map(({ slug, data }, index) => <DestinationCard key={slug} href={`/destinations?region=${encodeURIComponent(group.region)}&destination=${encodeURIComponent(data.title)}`} title={data.title} description={data.description} image={data.image} index={index}/>)}</div>
       </section>
     })}</div>
-    <div className="jt-destination-more"><span>Already have a destination in mind? We can help shape a trip around it.</span><Link href="/destinations">Browse all destinations <ArrowRight size={16}/></Link></div>
+    <DiscoveryReveal className="jt-destination-more"><span>Already have a destination in mind? We can help shape a trip around it.</span><Link href="/destinations">Browse all destinations <ArrowRight size={16}/></Link></DiscoveryReveal>
   </section>
 }
 
@@ -94,7 +98,7 @@ function WhyChooseSection() {
 
 
 function FinalPlanningCTA() {
-  return <section className="jt-final" aria-labelledby="jt-final-title"><div className="wrap"><span className="jt-eyebrow">ONE TRAVEL PARTNER FOR EVERY JOURNEY</span><h2 id="jt-final-title">Tell us where you want to go.<br/>We&apos;ll help you get there.</h2><p>Share a few details and our team will help you explore the right holiday options.</p><div className="jt-final-actions"><EnquiryButton destination="I would like help planning a holiday" className="jt-button jt-button-gold">Plan my holiday <ArrowRight size={17}/></EnquiryButton><a href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer" className="jt-button jt-button-outline">WhatsApp us <ArrowRight size={16}/></a></div></div></section>
+  return <section className="jt-final" aria-labelledby="jt-final-title"><div className="wrap jt-final-inner"><span className="jt-eyebrow">ONE TRAVEL PARTNER FOR EVERY JOURNEY</span><h2 id="jt-final-title">Your next journey<br/><em>starts here.</em></h2><p>Tell us what you&apos;re dreaming of. We&apos;ll help you shape the destination, details and experience around you.</p><div className="jt-final-actions"><EnquiryButton destination="I would like help planning a holiday" className="jt-button jt-button-gold">Plan my holiday <ArrowRight size={17} aria-hidden="true"/></EnquiryButton><a href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer" className="jt-button jt-button-outline">Chat with our team <ArrowRight size={16} aria-hidden="true"/></a></div><span className="jt-final-note">A few details are all it takes to get started.</span></div></section>
 }
 
 export function Homepage({ trips, destinations, promotions, departures, journalStories, reviews }: { trips: Trips; destinations: Destinations; promotions: Promotions; departures: Departures; journalStories: JournalStories; reviews: Reviews }) {
@@ -105,8 +109,8 @@ export function Homepage({ trips, destinations, promotions, departures, journalS
   return <>
     <CampaignCarousel promotions={promotions} featuredTrips={featuredTrips}/>
     <FixedDepartures departures={departures}/>
-    <CuratedPackages trips={internationalTrips} eyebrow="INTERNATIONAL HOLIDAYS" title="Explore the world, your way." description="From island stays to bright city breaks, find a journey that fits your pace and plans." allHref="/trips?region=International" allLabel="View international holidays"/>
-    <CuratedPackages trips={domesticTrips} eyebrow="DOMESTIC HOLIDAYS" title="Beautiful journeys begin closer to home." description="Discover India through mountain escapes, island breaks and rich local culture." allHref="/trips?region=India" allLabel="View domestic holidays"/>
+    <CuratedPackages trips={internationalTrips} eyebrow="INTERNATIONAL HOLIDAYS" title="Explore the world, your way." allHref="/trips?region=International" allLabel="View international holidays"/>
+    <CuratedPackages trips={domesticTrips} eyebrow="DOMESTIC HOLIDAYS" title="Beautiful journeys begin closer to home." allHref="/trips?region=India" allLabel="View domestic holidays"/>
     <DestinationDiscovery destinations={destinations}/>
     <HolidayTypeSection/>
     <ServicesSection/>
