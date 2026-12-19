@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageCircle, Send, Trash2, X } from 'lucide-react'
+import { Send, Trash2, X } from 'lucide-react'
 
 type Message = { role: 'user' | 'assistant'; content: string }
 const greeting: Message = { role: 'assistant', content: "Hey there! Planning your next adventure? Tell me what kind of journey you're dreaming about, and I'll help you get started." }
@@ -32,6 +32,6 @@ export function TravelAssistant() {
       <div className="assistant-messages" aria-live="polite">{messages.map((message, i) => <p key={i} className={`assistant-message ${message.role}`}>{message.content}</p>)}{loading && <p className="assistant-message">Thinking…</p>}</div>
       {messages.length === 1 && <div className="assistant-questions"><span>QUICK QUESTIONS</span><div>{questions.map(q => <button key={q} onClick={() => send(q)}>{q}</button>)}</div></div>}
       <form className="assistant-form" onSubmit={e => { e.preventDefault(); send(input) }}><label className="sr-only" htmlFor="assistant-input">Ask about your journey</label><input id="assistant-input" value={input} onChange={e => setInput(e.target.value)} maxLength={1000} placeholder="Ask about your next journey..."/><button type="submit" disabled={loading || !input.trim()} aria-label="Send message"><Send size={18}/></button></form><a className="assistant-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><img className="assistant-whatsapp-icon" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/whatsapp%20%281%29-ydKPfja5tSBa1VFukUvBctgELwdeld.png" alt="" aria-hidden="true" width={22} height={22}/> Chat with the travel team ↗</a></section>}
-    <button className="assistant-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close travel assistant' : 'Open travel assistant'} aria-expanded={open}>{open ? <X size={23}/> : <MessageCircle size={23}/>}</button>
+    <button className="assistant-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close travel assistant' : 'Open travel assistant'} aria-expanded={open}>{open ? <X size={23}/> : <img className="assistant-toggle-whatsapp" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/whatsapp%20%281%29-AGTPiGxdANFuDCFAAhHfSuDmlHAk2J.png" alt="" aria-hidden="true" width={58} height={58}/>}</button>
   </div>
 }
