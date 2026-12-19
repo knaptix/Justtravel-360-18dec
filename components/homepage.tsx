@@ -70,9 +70,13 @@ function HolidayTypeSection() {
 }
 
 function ServicesSection() {
-  return <section className="jt-services" id="services"><div className="wrap">
-    <div className="jt-section-heading"><div><span className="jt-eyebrow">OUR TRAVEL SERVICES</span><h2>Everything for a<br/>smoother journey.</h2></div><p>One travel partner for planning, essential arrangements and support along the way.</p></div>
-    <div className="jt-services-list">{travelServices.map(({ title, description, href, icon: Icon }) => <Link key={title} href={href}><span className="jt-service-icon"><Icon size={19}/></span><span><strong>{title}</strong><small>{description}</small></span><ArrowRight size={16}/></Link>)}</div>
+  return <section className="jt-services" id="services" aria-labelledby="jt-services-title"><div className="wrap jt-services-layout">
+    <div className="jt-services-feature">
+      <Image src="/journey-cta.png" alt="" fill sizes="(max-width: 900px) 100vw, 42vw" className="jt-services-feature-image"/>
+      <div className="jt-services-feature-shade" aria-hidden="true"/>
+      <div className="jt-services-feature-copy"><span className="jt-services-eyebrow">OUR TRAVEL SERVICES</span><h2 id="jt-services-title">Everything for a smoother journey.</h2><p>One travel partner for planning, essential arrangements and support along the way.</p><span className="jt-services-route"><span aria-hidden="true"/>From first plans to take-off</span></div>
+    </div>
+    <div className="jt-services-list" aria-label="Travel services">{travelServices.map(({ title, description, href, icon: Icon }) => <Link className="jt-service-pass" key={title} href={href}><span className="jt-service-stamp"><Icon size={20} aria-hidden="true"/></span><span className="jt-service-pass-copy"><small>TRAVEL DESK</small><strong>{title}</strong><span>{description}</span></span><span className="jt-service-pass-arrow"><ArrowRight size={17} aria-hidden="true"/></span></Link>)}</div>
   </div></section>
 }
 
