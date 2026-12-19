@@ -17,12 +17,12 @@
 
 .voices-feature { padding: 110px 0; background: var(--paper); color: var(--ink); }
 .voices-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 460px; }
-.voices-photo { min-height: 400px; display: flex; align-items: flex-end; padding: 32px; background: linear-gradient(0deg, rgba(23,47,73,.65), transparent 55%), url('/kashmir.png') center/cover; color: var(--paper); overflow: hidden; }
+.voices-photo { min-height: 400px; display: flex; align-items: flex-end; padding: 32px; background: linear-gradient(0deg, rgba(20,45,70,.65), transparent 55%), url('/kashmir.png') center/cover; color: var(--paper); overflow: hidden; }
 .voices-photo span { font-size: 11px; letter-spacing: .16em; font-weight: 800; line-height: 1.7; }
 .voices-content { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 60px clamp(32px,6vw,90px); background: var(--ink); color: var(--paper); }
 .voices-content .eyebrow { color: var(--sand); }
 .voices-content h2 { font-size: clamp(36px,4vw,58px); margin: 20px 0; }
-.voices-content h2 span { color: #19847F; }
+.voices-content h2 span { color: #187F7C; }
 .voices-content p { max-width: 390px; color: var(--sand); }
 .voices-link { display: flex; align-items: center; gap: 18px; margin-top: 32px; font-weight: 700; font-size: 14px; }
 .voices-link span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--sand); border-radius: 50%; transition: background-color .3s, color .3s, transform .3s; }
@@ -36,7 +36,7 @@
 .faq-intro > p { color: var(--muted); margin-bottom: 24px; }
 .faq-list { display: flex; flex-direction: column; gap: 10px; }
 .faq-feature .faq-list details { background: var(--paper); color: var(--ink); border: 1px solid var(--line); padding: 0 24px; transition: border-color .3s, box-shadow .3s; }
-.faq-feature .faq-list details[open] { border-color: var(--ink); box-shadow: 0 10px 30px rgba(23,47,73,.07); }
+.faq-feature .faq-list details[open] { border-color: var(--ink); box-shadow: 0 10px 30px rgba(20,45,70,.07); }
 .faq-feature .faq-list summary { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; font-weight: 700; list-style: none; }
 .faq-feature .faq-list summary::-webkit-details-marker { display: none; }
 .faq-feature .faq-list summary span { flex: 0 0 36px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ocean); font-size: 23px; line-height: 1; transition: transform .3s, background-color .3s, color .3s; }
