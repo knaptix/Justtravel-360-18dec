@@ -137,11 +137,11 @@ input, textarea, select, button {
 .desktop-nav > a:hover, .desktop-nav > a[aria-current='page'] { color: var(--ocean); }
 .desktop-nav > a:hover::after, .desktop-nav > a[aria-current='page']::after { transform: scaleX(1); }
 .nav-dropdown { position: relative; }
-.nav-dropdown-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px; border: 1px solid rgba(23,47,73,.14); border-radius: 999px; background: #FFFFFF; color: var(--ink); font-size: 13px; font-weight: 750; white-space: nowrap; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.nav-dropdown-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px; border: 1px solid rgba(20,45,70,.14); border-radius: 999px; background: #FFFFFF; color: var(--ink); font-size: 13px; font-weight: 750; white-space: nowrap; transition: color .2s ease, border-color .2s ease, background .2s ease; }
 .nav-dropdown-trigger:hover, .nav-dropdown-trigger[aria-expanded='true'], .nav-dropdown-trigger.is-active { border-color: var(--ocean); background: #FFFFFF; color: var(--ocean); }
 .nav-dropdown-trigger svg { transition: transform .2s ease; }
 .nav-dropdown-trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
-.nav-dropdown-panel { position: absolute; z-index: 40; top: calc(100% + 13px); left: 0; width: 290px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 18px 46px rgba(23,47,73,.16); transform-origin: top left; }
+.nav-dropdown-panel { position: absolute; z-index: 40; top: calc(100% + 13px); left: 0; width: 290px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 18px 46px rgba(20,45,70,.16); transform-origin: top left; }
 .nav-dropdown-label { display: block; padding: 9px 10px 12px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
 .nav-dropdown-panel a { display: flex; align-items: center; min-height: 42px; padding: 0 10px; border-radius: 6px; color: var(--ink); font-size: 13px; font-weight: 650; transition: color .18s ease, background .18s ease, padding .18s ease; }
 .nav-dropdown-panel a:hover, .nav-dropdown-panel a[aria-current='page'] { padding-left: 14px; background: #FFFFFF; color: var(--ocean); }
