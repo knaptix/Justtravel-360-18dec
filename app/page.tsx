@@ -15,5 +15,5 @@ export default async function Home() {
     getReviews(),
   ])
 
-  return <><Header overlay/><main><Homepage trips={trips} destinations={destinations} promotions={promotions} departures={departures} journalStories={journalStories} reviews={reviews}/></main><Footer/></>
+  return <><Header/><main><Homepage trips={trips} destinations={destinations} promotions={promotions} departures={departures} journalStories={journalStories} reviews={reviews}/></main><Footer/></>
 }
