@@ -7,7 +7,7 @@ import { EnquiryButton } from '@/components/enquiry-button'
 import { PaymentMarks } from '@/components/payment-marks'
 import { HeaderQuote } from '@/components/header-quote'
 
-const links = [['Family Holidays','/family-holidays'],['Honeymoon Holidays','/honeymoon-holidays'],['Fixed Departures','/departures'],['Hotels','/hotels'],['Holiday Packages','/holiday-packages'],['Flights & Visa','/flights-visa'],['About Us','/about'],['Contact Us','/contact']]
+const links = [['Family Holidays','/family-holidays'],['Honeymoon Holidays','/honeymoon-holidays'],['Hotels','/hotels'],['Holiday Packages','/holiday-packages'],['Fixed Departures','/departures'],['About Us','/about'],['Contact Us','/contact']]
 export function Header({ overlay = false }: { overlay?: boolean }) {
   return <header className={`site-header ${overlay ? 'header-overlay' : 'header-solid'}`}><div className="header-topbar"><div className="header-topbar-inner"><HeaderQuote/><nav className="header-support" aria-label="Help and support"><Link href="/support">Help &amp; FAQs</Link><Link href="/contact">Contact us</Link></nav></div></div><div className="header-inner"><Link href="/" className="brand brand-logo" aria-label="JustTravel360 home"><img src="/justtravel360-globe-pin-logo-transparent.png" alt="JustTravel360 — Redefine Your Travel Lifestyle" /></Link><DesktopNavigation/><div className="header-actions"><Link href="/booking" className="find-booking">Find Booking</Link><a className="header-whatsapp" href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true"/> WhatsApp</a><EnquiryButton className="header-cta">Plan your holiday <ArrowRight size={15}/></EnquiryButton></div><MobileNavigation links={links}/></div></header>
 }

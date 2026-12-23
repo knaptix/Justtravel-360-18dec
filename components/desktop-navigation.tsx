@@ -16,9 +16,8 @@ const exploreLinks = [
 ]
 
 const primaryLinks = [
-  ['Fixed Departures', '/departures'],
   ['Hotels', '/hotels'],
-  ['Flights & Visa', '/flights-visa'],
+  ['Fixed Departures', '/departures'],
   ['About Us', '/about'],
 ] as const
 

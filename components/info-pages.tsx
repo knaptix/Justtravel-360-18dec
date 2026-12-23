@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { EnquiryButton } from '@/components/enquiry-button'
 import { TravelEnquiryForm } from '@/components/travel-enquiry-form'
-import { ArrowRight, Compass, HeartHandshake, Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react'
+import { ArrowRight, Compass, CreditCard, HeartHandshake, MapPin, MessageCircle, Phone, RotateCcw, Sparkles } from 'lucide-react'
 
 const whatsapp = 'https://wa.me/918108801090'
 const policies = [
@@ -82,6 +82,8 @@ export function ContactPage({ initialDestination = '', initialTravelWindow = '' 
     { title: 'Expert Guidance', description: 'Personal assistance from experienced travel specialists.', Icon: HeartHandshake },
     { title: 'Hassle-Free Planning', description: 'Flights, stays, sightseeing and visa assistance.', Icon: Sparkles },
     { title: 'Dedicated Support', description: "We're here to support you throughout your journey.", Icon: MessageCircle },
+    { title: 'Flexible Payment', description: 'Ask about payment schedules suited to your itinerary and supplier terms.', Icon: CreditCard },
+    { title: 'Easy Refund Support', description: 'We make it simple to request eligible refunds and guide you through the applicable terms.', Icon: RotateCcw },
   ]
   const officeAddress = '4086, Rustomjee Eaze Zone Mall, Malad, Sunder Nagar, Malad West, Mumbai, Maharashtra 400064, India.'
   const directionsUrl = 'https://maps.google.com/?q=4086+Rustomjee+Eaze+Zone+Mall+Malad+West+Mumbai+400064'
@@ -136,11 +138,6 @@ export function ContactPage({ initialDestination = '', initialTravelWindow = '' 
               <span><small>CALL / WHATSAPP</small><strong>+91 7039673096</strong></span>
               <div className="jt-contact-method-actions"><a href="tel:+917039673096">Call</a><a className="jt-contact-method-chat" href="https://wa.me/917039673096" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
             </div>
-            <a className="jt-contact-method" href="mailto:justtravelthreesixty@gmail.com">
-              <span className="jt-contact-method-icon"><Mail aria-hidden="true" size={19}/></span>
-              <span><small>EMAIL</small><strong>justtravelthreesixty@gmail.com</strong></span>
-              <ArrowRight aria-hidden="true" size={18}/>
-            </a>
           </div>
         </div>
         <article className="jt-contact-office">

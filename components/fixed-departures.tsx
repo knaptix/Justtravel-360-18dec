@@ -44,7 +44,7 @@ export function FixedDepartures({ departures }: { departures: Departure[] }) {
   return <section className="jt-fixed-departures" aria-labelledby="jt-fixed-departures-title">
     <div className="wrap">
       <div className="jt-section-heading jt-fixed-heading">
-        <div><span className="jt-eyebrow">CONFIRMED GROUP TRAVEL</span><h2 id="jt-fixed-departures-title">Your next group<br/>adventure awaits.</h2></div>
+        <div><span className="jt-eyebrow">CONFIRMED GROUP TRAVEL</span><h2 id="jt-fixed-departures-title">Fixed Departures</h2></div>
       </div>
 
       {departures.length > 0 ? <>
