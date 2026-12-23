@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { animate, motion, useReducedMotion, useScroll } from 'framer-motion'
+import { animate, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 
 const revealTargets = [
@@ -20,6 +20,7 @@ export function SiteMotion() {
   const pathname = usePathname()
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
+  const smoothScrollProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 })
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -60,6 +61,6 @@ export function SiteMotion() {
   return <motion.div
     className="reading-progress"
     aria-hidden="true"
-    style={{ scaleX: reduceMotion ? 0 : scrollYProgress }}
+    style={{ scaleX: reduceMotion ? 0 : smoothScrollProgress }}
   />
 }
