@@ -4,7 +4,7 @@ import { getJournalStories, getTrips } from '@/lib/cms'
 const baseUrl = 'https://www.justtravel360.in'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ['', 'trips', 'destinations', 'departures', 'experiences', 'family-holidays', 'honeymoon-holidays', 'hotels', 'holiday-packages', 'flights-visa', 'about', 'contact', 'support', 'gallery', 'stories', 'policies', 'policies/terms', 'policies/privacy', 'policies/booking', 'policies/cancellation'].map((path) => ({
+  const staticRoutes = ['', 'trips', 'destinations', 'departures', 'experiences', 'family-holidays', 'honeymoon-holidays', 'hotels', 'holiday-packages', 'flights-visa', 'about', 'contact', 'support', 'gallery', 'stories', 'booking', 'policies', 'policies/terms', 'policies/privacy', 'policies/booking', 'policies/cancellation'].map((path) => ({
     url: `${baseUrl}/${path}`,
     changeFrequency: 'weekly' as const,
     priority: path === '' ? 1 : 0.7,

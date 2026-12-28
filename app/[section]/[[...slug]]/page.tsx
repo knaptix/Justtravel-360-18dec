@@ -28,7 +28,6 @@ const seoPages: Record<string, { title: string; description: string }> = {
   stories: { title: 'Travel Stories & Inspiration | JustTravel360', description: 'Find inspiration for your next journey with JustTravel360.' },
   support: { title: 'Travel FAQs & Booking Assistance | JustTravel360', description: 'Find answers to common travel questions and contact the JustTravel360 team for booking assistance.' },
   faq: { title: 'Travel FAQs & Booking Assistance | JustTravel360', description: 'Find answers to common travel questions and contact the JustTravel360 team for booking assistance.' },
-  booking: { title: 'Booking Assistance | JustTravel360', description: 'Get help with an existing JustTravel360 booking by contacting the travel team directly.' },
   plan: { title: 'Plan Your Trip | JustTravel360', description: 'Explore a booking experience preview and get help planning your next journey with JustTravel360.' },
   policies: { title: 'Travel Policies & Booking Information | JustTravel360', description: 'Review important travel, booking, privacy and cancellation information from JustTravel360.' },
 }
@@ -86,7 +85,6 @@ export default async function Inner({ params, searchParams }: { params: Promise<
     content = <PolicyPage slug={slug[0]}/>
   }
   else if (section === 'experiences') content = <><section className="inner-hero"><div className="wrap"><span className="eyebrow">TRAVEL YOUR WAY</span><h1>Find the feeling you came for.</h1><p>Adventure, connection, quiet moments — there is more than one way to travel.</p></div></section><section className="section wrap"><div className="section-heading"><div><span className="eyebrow">FOLLOW YOUR CURIOSITY</span><h2>There&apos;s a trip for every kind of you.</h2></div></div><div className="experience-list">{[['Adventure','Adventure'],['Mountain Escapes','Mountains'],['Road Trips','Road Trip'],['Romantic Getaways','Romance'],['Island Life','Beach'],['Culture & Local Experiences','Culture']].map(([label, style]) => <Link key={label} href={`/trips?style=${encodeURIComponent(style)}`}>{label}<ArrowRight size={20}/></Link>)}</div></section></>
-  else if (section === 'booking') content = <><section className="inner-hero"><div className="wrap"><span className="eyebrow">YOUR JOURNEY</span><h1>Find your booking.</h1><p>Your booking details deserve to stay private.</p></div></section><section className="section wrap"><div className="empty-state"><h2>Need a hand with your booking?</h2><p>Online booking lookup is not yet available. Contact our team for assistance.</p><a href="https://wa.me/918108801090" target="_blank" rel="noopener noreferrer" className="text-link">Contact our team on WhatsApp <ArrowRight size={16}/></a></div></section></>
   else notFound()
   return <><Header/><main>{content}</main><Footer/></>
 }
