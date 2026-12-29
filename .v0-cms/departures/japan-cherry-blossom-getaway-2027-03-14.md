@@ -1,0 +1,11 @@
+---
+title: Japan Cherry Blossom Getaway
+destination: Japan
+departureDate: '2027-03-14'
+duration: 8 Days / 7 Nights
+pricePerPerson: 236800
+image: /trip-japan-cherry-blossom.png
+tripSlug: japan-cherry-blossom-getaway
+seatsAvailable: 3
+status: published
+---
