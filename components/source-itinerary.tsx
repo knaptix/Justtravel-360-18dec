@@ -4,7 +4,7 @@ type SourceItineraryProps = { text?: string; summary?: string }
 type Section = { heading: string; content: string[]; day: boolean }
 
 const dayStart = /^[^\p{L}\p{N}]*day\s*\d+\b/iu
-const detailStart = /^(?:[^\p{L}\p{N}]*(?:(?:tour|package)\s+)?(?:inclusions?|exclusions?)\b|important\s+(?:notes?|information)\b|accommodation\s+details\b)/iu
+const detailStart = /^(?:[^\p{L}\p{N}]*(?:(?:tour|package)\s+)?(?:inclusions?|exclusions?)\b|(?:payment|cancellation)\s+polic(?:y|ies)\b|important\s+(?:notes?|information)\b|accommodation\s+details\b)/iu
 
 function parseSource(text: string): Section[] {
   const sections: Section[] = []
