@@ -69,7 +69,7 @@ const faqs = [
   ['Can I customise a trip?', 'Tell our team what you have in mind. Customisation depends on the destination, travel dates and availability.'],
   ['What if I need to cancel or reschedule?', 'Terms depend on your trip and its providers. Ask for the applicable cancellation, refund and rescheduling conditions before making a payment.'],
   ['Can I travel solo?', 'Ask our team about the options for solo travellers and any group departures available for your dates.'],
-  ['How do I find an existing booking?', 'Online booking lookup is not available yet. Contact our team on WhatsApp for help with an existing booking.'],
+  ['How do I find an existing booking?', 'Open the Find Booking page and enter your booking reference (it looks like JT-4KX9Q2) along with the email you booked with. You will see your trip details, payment status and next steps. If you cannot find your reference, message our team on WhatsApp and we will locate it for you.'],
 ]
 function PageHero({ label, title, intro }: { label: string; title: string; intro: string }) { return <section className="inner-hero editorial-hero"><div className="wrap"><span className="eyebrow">{label}</span><h1>{title}</h1><p>{intro}</p></div></section> }
 function ContactCTA({ text = 'Talk to our team' }: { text?: string }) { return <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><MessageCircle size={17}/> {text}</a> }

@@ -4,18 +4,19 @@ import { ArrowRight } from 'lucide-react'
 import { Header, Footer } from '@/components/site-shell'
 import { DiscoveryPage, TripDetailPage } from '@/components/trip-pages'
 import { AboutPage, ContactPage, isPolicySlug, PolicyPage, StoriesPage, SupportPage } from '@/components/info-pages'
+import { JapanCherryBlossomJourney, JAPAN_CHERRY_BLOSSOM_7N_SLUG } from '@/components/japan-cherry-blossom-journey'
 import { getTrips } from '@/lib/cms'
 import { Gallery } from '@/components/gallery'
 import { BookingPreview } from '@/components/booking-preview'
-import { DeparturesPage, FlightsVisaPage, HotelsPage, PackagesPage, SpecialityPage } from '@/components/service-pages'
+import { FlightsVisaPage, HotelsPage, PackagesPage, SpecialityPage } from '@/components/service-pages'
 import '../../service-pages.css'
+import '../../japan-journey.css'
 import '../../hotel-enquiry.css'
 import type { Metadata } from 'next'
 
 const seoPages: Record<string, { title: string; description: string }> = {
   'family-holidays': { title: 'Family Holiday Packages from India | JustTravel360', description: 'Plan a personalised family holiday with destination ideas, family-friendly stays and experiences for every age. Enquire with JustTravel360.' },
   'honeymoon-holidays': { title: 'Honeymoon Packages & Romantic Holidays | JustTravel360', description: 'Explore romantic honeymoon destinations, boutique stays and tailored experiences with personal planning support from JustTravel360.' },
-  departures: { title: 'Fixed Departure Group Tours | JustTravel360', description: 'Explore fixed departure group tour ideas and ask about upcoming schedules, itineraries and availability with JustTravel360.' },
   hotels: { title: 'Hotel & Resort Reservations | JustTravel360', description: 'Get hotel booking assistance for destinations across India and abroad. Compare room types, meal plans and facilities with JustTravel360.' },
   'holiday-packages': { title: 'Domestic & International Holiday Packages | JustTravel360', description: 'Browse trip ideas and request tailored domestic or international holiday packages with JustTravel360.' },
   'flights-visa': { title: 'Flight Booking & Visa Assistance | JustTravel360', description: 'Get help with domestic and international flight enquiries, visa documentation guidance and travel document information.' },
@@ -28,7 +29,6 @@ const seoPages: Record<string, { title: string; description: string }> = {
   stories: { title: 'Travel Stories & Inspiration | JustTravel360', description: 'Find inspiration for your next journey with JustTravel360.' },
   support: { title: 'Travel FAQs & Booking Assistance | JustTravel360', description: 'Find answers to common travel questions and contact the JustTravel360 team for booking assistance.' },
   faq: { title: 'Travel FAQs & Booking Assistance | JustTravel360', description: 'Find answers to common travel questions and contact the JustTravel360 team for booking assistance.' },
-  booking: { title: 'Booking Assistance | JustTravel360', description: 'Get help with an existing JustTravel360 booking by contacting the travel team directly.' },
   plan: { title: 'Plan Your Trip | JustTravel360', description: 'Explore a booking experience preview and get help planning your next journey with JustTravel360.' },
   policies: { title: 'Travel Policies & Booking Information | JustTravel360', description: 'Review important travel, booking, privacy and cancellation information from JustTravel360.' },
 }
@@ -65,16 +65,12 @@ export default async function Inner({ params, searchParams }: { params: Promise<
     if (section === 'trips' && slug.length) {
       const trip = trips.find(item => item.slug === slug[0])
       if (!trip) notFound()
-      content = <TripDetailPage trip={trip} trips={trips}/>
+      content = trip.slug === JAPAN_CHERRY_BLOSSOM_7N_SLUG ? <JapanCherryBlossomJourney trip={trip}/> : <TripDetailPage trip={trip} trips={trips}/>
     } else content = <DiscoveryPage trips={trips} query={query} destinations={section === 'destinations'}/>
   } else if (section === 'family-holidays' || section === 'honeymoon-holidays') content = <SpecialityPage kind={section}/>
   else if (section === 'hotels') content = <HotelsPage/>
   else if (section === 'holiday-packages') content = <PackagesPage/>
   else if (section === 'flights-visa') content = <FlightsVisaPage/>
-  else if (section === 'departures') {
-    const trips = await getTrips()
-    content = <DeparturesPage trips={trips.map(({ slug, data }) => ({ slug, data: { title: data.title, location: data.location, duration: data.duration, category: data.category, image: data.image, description: data.description, region: data.region } }))}/>
-  }
   else if (section === 'gallery') content = <Gallery/>
   else if (section === 'plan') { const trips = await getTrips(); content = <BookingPreview trips={trips.map(({ slug, data }) => ({ slug, title: data.title }))} initialTrip={typeof query.trip === 'string' ? query.trip : undefined}/> }
   else if (section === 'about') content = <AboutPage/>
@@ -86,7 +82,6 @@ export default async function Inner({ params, searchParams }: { params: Promise<
     content = <PolicyPage slug={slug[0]}/>
   }
   else if (section === 'experiences') content = <><section className="inner-hero"><div className="wrap"><span className="eyebrow">TRAVEL YOUR WAY</span><h1>Find the feeling you came for.</h1><p>Adventure, connection, quiet moments — there is more than one way to travel.</p></div></section><section className="section wrap"><div className="section-heading"><div><span className="eyebrow">FOLLOW YOUR CURIOSITY</span><h2>There&apos;s a trip for every kind of you.</h2></div></div><div className="experience-list">{[['Adventure','Adventure'],['Mountain Escapes','Mountains'],['Road Trips','Road Trip'],['Romantic Getaways','Romance'],['Island Life','Beach'],['Culture & Local Experiences','Culture']].map(([label, style]) => <Link key={label} href={`/trips?style=${encodeURIComponent(style)}`}>{label}<ArrowRight size={20}/></Link>)}</div></section></>
-  else if (section === 'booking') content = <><section className="inner-hero"><div className="wrap"><span className="eyebrow">YOUR JOURNEY</span><h1>Find your booking.</h1><p>Your booking details deserve to stay private.</p></div></section><section className="section wrap"><div className="empty-state"><h2>Need a hand with your booking?</h2><p>Online booking lookup is not yet available. Contact our team for assistance.</p><a href="https://wa.me/918108801090" target="_blank" rel="noopener noreferrer" className="text-link">Contact our team on WhatsApp <ArrowRight size={16}/></a></div></section></>
   else notFound()
   return <><Header/><main>{content}</main><Footer/></>
 }

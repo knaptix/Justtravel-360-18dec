@@ -70,8 +70,9 @@ function HotelEnquirySection() {
 
 function DealsOffersSection({ promotions }: { promotions: Promotions }) {
   const deals = promotions.slice(0, 3)
-  return <section className="jt-deals wrap" aria-labelledby="jt-deals-title"><div className="jt-section-heading jt-deals-heading"><div><span className="jt-eyebrow">DEALS &amp; OFFERS</span><h2 id="jt-deals-title">A little more value<br/>for your next journey.</h2></div><p>Explore our current travel offers, curated by the JustTravel360 team.</p></div>
-    {deals.length ? <div className="jt-deals-grid">{deals.map(({ slug, data }, index) => <RevealOnScroll className="jt-deal-motion" key={slug} delay={index * 0.08}><article className="jt-deal-card"><Link href={data.tripSlug ? `/trips/${data.tripSlug}` : `/contact?interest=deal&offer=${encodeURIComponent(data.title)}`} className="jt-deal-image"><Image src={data.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"/><span>{data.eyebrow}</span></Link><div className="jt-deal-copy"><span className="jt-deal-destination">{data.destination}</span><h3>{data.title}</h3><p>{data.description}</p><div className="jt-deal-footer">{typeof data.priceFrom === 'number' && <strong>From {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(data.priceFrom)}</strong>}<Link href={data.tripSlug ? `/trips/${data.tripSlug}` : `/contact?interest=deal&offer=${encodeURIComponent(data.title)}`}>{data.ctaLabel} <ArrowRight size={15} aria-hidden="true"/></Link></div></div></article></RevealOnScroll>)}</div> : <RevealOnScroll className="jt-deals-empty"><div className="jt-deals-ticket"><span className="jt-deals-ticket-mark" aria-hidden="true">JT</span><span className="jt-deals-ticket-copy"><span className="jt-eyebrow">MADE AROUND YOUR NEXT TRIP</span><strong>New offers are on the way.</strong><span>Tell us where you&apos;re dreaming of going and we&apos;ll find an offer that fits.</span></span><Link href="/contact">Ask about deals <ArrowRight size={16} aria-hidden="true"/></Link></div></RevealOnScroll>}
+  const featured = deals.length === 1
+  return <section className="jt-deals wrap" aria-labelledby="jt-deals-title"><div className="jt-section-heading jt-deals-heading"><div><span className="jt-eyebrow">{featured ? 'FEATURED JOURNEY' : 'DEALS & OFFERS'}</span><h2 id="jt-deals-title">{featured ? <>The season&apos;s<br/>headline escape.</> : <>A little more value<br/>for your next journey.</>}</h2></div><p>{featured ? 'Our newest itinerary, with 22 cherry-blossom departures through March and April 2027.' : 'Explore our current travel offers, curated by the JustTravel360 team.'}</p></div>
+    {deals.length ? <div className={`jt-deals-grid${featured ? ' jt-deals-grid--single' : ''}`}>{deals.map(({ slug, data }, index) => <RevealOnScroll className="jt-deal-motion" key={slug} delay={index * 0.08}><article className="jt-deal-card"><Link href={data.tripSlug ? `/trips/${data.tripSlug}` : `/contact?interest=deal&offer=${encodeURIComponent(data.title)}`} className="jt-deal-image"><Image src={data.image} alt={featured ? `${data.title}, ${data.destination}` : ''} fill sizes={featured ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw'}/><span>{data.eyebrow}</span></Link><div className="jt-deal-copy"><span className="jt-deal-destination">{data.destination}</span><h3>{data.title}</h3><p>{data.description}</p><div className="jt-deal-footer">{typeof data.priceFrom === 'number' && <strong>From {new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(data.priceFrom)}</strong>}<Link href={data.tripSlug ? `/trips/${data.tripSlug}` : `/contact?interest=deal&offer=${encodeURIComponent(data.title)}`}>{data.ctaLabel} <ArrowRight size={15} aria-hidden="true"/></Link></div></div></article></RevealOnScroll>)}</div> : <RevealOnScroll className="jt-deals-empty"><div className="jt-deals-ticket"><span className="jt-deals-ticket-mark" aria-hidden="true">JT</span><span className="jt-deals-ticket-copy"><span className="jt-eyebrow">MADE AROUND YOUR NEXT TRIP</span><strong>New offers are on the way.</strong><span>Tell us where you&apos;re dreaming of going and we&apos;ll find an offer that fits.</span></span><Link href="/contact">Ask about deals <ArrowRight size={16} aria-hidden="true"/></Link></div></RevealOnScroll>}
   </section>
 }
 
@@ -93,14 +94,17 @@ function FinalPlanningCTA() {
 }
 
 export function Homepage({ trips, destinations, promotions, departures, journalStories, reviews }: { trips: Trips; destinations: Destinations; promotions: Promotions; departures: Departures; journalStories: JournalStories; reviews: Reviews }) {
-  const featuredTrips = trips.filter(({ data }) => data.featured)
+  const promotedTripSlugs = promotions.map(({ data }) => data.tripSlug).filter((slug): slug is string => Boolean(slug))
+  const featuredTrips = trips
+    .filter(({ data }) => data.featured)
+    .sort((first, second) => Number(promotedTripSlugs.includes(second.slug)) - Number(promotedTripSlugs.includes(first.slug)))
   const internationalTrips = featuredTrips.filter(({ data }) => data.region === 'International')
   const domesticTrips = featuredTrips.filter(({ data }) => data.region === 'India')
 
   return <>
     <CampaignCarousel promotions={promotions} featuredTrips={featuredTrips}/>
     <FixedDepartures departures={departures}/>
-    <CuratedPackages trips={internationalTrips} eyebrow="INTERNATIONAL HOLIDAYS" title="Explore the world, your way." allHref="/trips?region=International" allLabel="View international holidays"/>
+    <CuratedPackages trips={internationalTrips} featuredSlugs={promotedTripSlugs} eyebrow="INTERNATIONAL HOLIDAYS" title="Explore the world, your way." allHref="/trips?region=International" allLabel="View international holidays"/>
     <CuratedPackages trips={domesticTrips} eyebrow="DOMESTIC HOLIDAYS" title="Beautiful journeys begin closer to home." allHref="/trips?region=India" allLabel="View domestic holidays"/>
     <DestinationDiscovery destinations={destinations}/>
     <ServicesSection/>
