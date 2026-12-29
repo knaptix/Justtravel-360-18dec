@@ -489,3 +489,33 @@
 @media(max-width:900px){.jt-curated-card{min-height:440px}}
 @media(max-width:600px){.jt-curated-card{min-height:430px}.jt-curated-foot{gap:8px 12px;margin-top:12px}.jt-curated-book{min-height:38px;padding:0 12px;font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.jt-curated-book{transition:none}.jt-curated-book:hover{transform:none}}
+.jt-travel-hero-shade{z-index:-1;background:linear-gradient(180deg,rgba(20,45,70,.3) 0%,rgba(20,45,70,.34) 40%,rgba(20,45,70,.68) 100%),linear-gradient(90deg,rgba(20,45,70,.38),rgba(20,45,70,.06) 52%,rgba(20,45,70,.34))}
+.jt-travel-hero-feature{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;max-width:100%;padding:9px 14px;border:1px solid rgba(255,255,255,.36);border-radius:999px;background:rgba(20,45,70,.48);color:var(--paper);font-size:12px;font-weight:700;line-height:1.35;text-decoration:none;backdrop-filter:blur(10px);transition:background .2s ease,border-color .2s ease}
+.jt-travel-hero-feature:hover{background:rgba(20,45,70,.74);border-color:var(--accent)}
+.jt-travel-hero-feature>span{color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.jt-travel-hero-feature strong{font-family:var(--font-plus-jakarta),var(--font-inter),sans-serif;font-size:13px;font-weight:700;letter-spacing:-.01em}
+.jt-travel-hero-feature svg{flex-shrink:0;color:var(--accent)}
+.jt-travel-hero-content h1{margin-top:18px}
+.jt-travel-hero-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px;margin-top:24px}
+.jt-travel-hero-cta{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:6px;background:var(--accent);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none;text-shadow:none;transition:background .2s ease,color .2s ease}
+.jt-travel-hero-cta:hover{background:var(--paper);color:var(--ink)}
+.jt-travel-hero-price{display:inline-flex;align-items:baseline;gap:6px;color:rgba(255,255,255,.86);font-size:12px;font-weight:700;text-shadow:0 2px 12px rgba(20,45,70,.4)}
+.jt-travel-hero-price strong{color:var(--paper);font-family:var(--font-plus-jakarta),var(--font-inter),sans-serif;font-size:18px;letter-spacing:-.02em}
+.jt-travel-hero-feature:focus-visible,.jt-travel-hero-cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){.jt-travel-hero-content h1{margin-top:14px}.jt-travel-hero-feature{gap:4px 8px;padding:8px 11px}.jt-travel-hero-feature>span{width:100%;text-align:center}.jt-travel-hero-feature strong{font-size:12px}.jt-travel-hero-actions{gap:10px;margin-top:18px}.jt-travel-hero-cta{min-height:44px;padding:0 15px;font-size:12px}.jt-travel-hero-price strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.jt-travel-hero-feature,.jt-travel-hero-cta{transition:none}}
+.jt-curated-card{position:relative}
+.jt-curated-new{position:absolute;z-index:2;top:18px;right:18px;padding:7px 11px;border-radius:999px;background:var(--accent);color:var(--ink);font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(max-width:600px){.jt-curated-new{top:15px;right:15px}}
+.jt-deals-grid--single{grid-template-columns:1fr}
+.jt-deals-grid--single .jt-deal-card{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);min-height:390px;border-radius:24px}
+.jt-deals-grid--single .jt-deal-image{min-height:100%;aspect-ratio:auto}
+.jt-deals-grid--single .jt-deal-image>span{top:20px;left:20px;padding:8px 12px;background:var(--accent);color:var(--ink);letter-spacing:.12em}
+.jt-deals-grid--single .jt-deal-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4vw,46px)}
+.jt-deals-grid--single .jt-deal-copy h3{font-family:var(--font-plus-jakarta),var(--font-inter),sans-serif;font-size:clamp(28px,3.2vw,40px);line-height:1.05;letter-spacing:-.045em;margin:12px 0 14px}
+.jt-deals-grid--single .jt-deal-copy>p{min-height:0;font-size:14px;line-height:1.7}
+.jt-deals-grid--single .jt-deal-footer{padding-top:18px;margin-top:20px}
+.jt-deals-grid--single .jt-deal-footer>strong{font-family:var(--font-plus-jakarta),var(--font-inter),sans-serif;font-size:20px;letter-spacing:-.03em}
+.jt-deals-grid--single .jt-deal-footer a{padding:11px 15px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:800}
+.jt-deals-grid--single .jt-deal-footer a:hover{background:var(--teal)}
+@media(max-width:900px){.jt-deals-grid--single .jt-deal-card{grid-template-columns:1fr;min-height:0}.jt-deals-grid--single .jt-deal-image{aspect-ratio:1.75;min-height:0}.jt-deals-grid--single .jt-deal-copy{padding:24px}}

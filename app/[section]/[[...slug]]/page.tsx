@@ -4,11 +4,13 @@ import { ArrowRight } from 'lucide-react'
 import { Header, Footer } from '@/components/site-shell'
 import { DiscoveryPage, TripDetailPage } from '@/components/trip-pages'
 import { AboutPage, ContactPage, isPolicySlug, PolicyPage, StoriesPage, SupportPage } from '@/components/info-pages'
+import { JapanCherryBlossomJourney, JAPAN_CHERRY_BLOSSOM_7N_SLUG } from '@/components/japan-cherry-blossom-journey'
 import { getTrips } from '@/lib/cms'
 import { Gallery } from '@/components/gallery'
 import { BookingPreview } from '@/components/booking-preview'
 import { FlightsVisaPage, HotelsPage, PackagesPage, SpecialityPage } from '@/components/service-pages'
 import '../../service-pages.css'
+import '../../japan-journey.css'
 import '../../hotel-enquiry.css'
 import type { Metadata } from 'next'
 
@@ -63,7 +65,7 @@ export default async function Inner({ params, searchParams }: { params: Promise<
     if (section === 'trips' && slug.length) {
       const trip = trips.find(item => item.slug === slug[0])
       if (!trip) notFound()
-      content = <TripDetailPage trip={trip} trips={trips}/>
+      content = trip.slug === JAPAN_CHERRY_BLOSSOM_7N_SLUG ? <JapanCherryBlossomJourney trip={trip}/> : <TripDetailPage trip={trip} trips={trips}/>
     } else content = <DiscoveryPage trips={trips} query={query} destinations={section === 'destinations'}/>
   } else if (section === 'family-holidays' || section === 'honeymoon-holidays') content = <SpecialityPage kind={section}/>
   else if (section === 'hotels') content = <HotelsPage/>
