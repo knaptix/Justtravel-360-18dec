@@ -224,5 +224,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
 .trip-package-includes{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.5;color:var(--ink)}
 .trip-package-badge{align-self:flex-start;margin-top:12px;padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .trip-package-note{margin-top:14px;font-size:12px;line-height:1.6;color:var(--muted)}
+.trip-package-book{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;min-height:40px;margin-top:12px;padding:0 14px;border-radius:999px;background:var(--accent);color:var(--ink);font-size:12px;font-weight:800;text-decoration:none;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.trip-enquire-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;margin-top:2px;color:var(--teal);font-size:13px;font-weight:750}
+.trip-enquire-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.trip-package-book:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.trip-package-book:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media(max-width:560px){.trip-package-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.trip-package-book{transition:none}.trip-package-book:hover{transform:none}}
 

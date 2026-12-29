@@ -47,7 +47,7 @@ const createSchema = z.object({
     .int('Travellers must be a whole number.')
     .min(1, 'There must be at least one traveller.')
     .max(60, 'For more than 60 travellers, create separate bookings.'),
-  status: z.enum(['enquiry', 'confirmed', 'documents_ready', 'completed', 'cancelled']),
+  status: z.enum(['pending_payment', 'enquiry', 'confirmed', 'documents_ready', 'completed', 'cancelled']),
   totalAmount: z.string().trim(),
   paidAmount: z.string().trim(),
   balanceDueDate: z.string().trim(),

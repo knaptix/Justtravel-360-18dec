@@ -1,12 +1,18 @@
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { bookingHref } from '@/lib/booking-catalog'
+import { BOOKING_ADVANCE_AMOUNT, formatInr, packageOptionId } from '@/lib/booking-format'
+
 type TripPackage = { name: string; price: number; includes: string }
 
 const countWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+const ADVANCE_LABEL = formatInr(BOOKING_ADVANCE_AMOUNT)
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price)
 }
 
-export function TripPackages({ packages, startingPrice }: { packages?: TripPackage[]; startingPrice?: number }) {
+export function TripPackages({ packages, startingPrice, tripSlug }: { packages?: TripPackage[]; startingPrice?: number; tripSlug?: string }) {
   if (!packages?.length) return null
   const count = countWords[packages.length] ?? String(packages.length)
   return <section className="trip-packages" aria-labelledby="trip-packages-title">
@@ -22,9 +28,10 @@ export function TripPackages({ packages, startingPrice }: { packages?: TripPacka
           <span className="trip-package-unit">per person</span>
           <span className="trip-package-includes">{item.includes}</span>
           {isStarting && <span className="trip-package-badge">Starting price</span>}
+          {tripSlug && <Link className="trip-package-book" href={bookingHref({ tripSlug, packageId: packageOptionId(item.name) })}>Book now · {ADVANCE_LABEL} <ArrowRight size={14} aria-hidden="true"/></Link>}
         </li>
       })}
     </ul>
-    <p className="trip-package-note">Indicative prices per person for the sample dates shown. Your final quote depends on your travel dates, room type and availability.</p>
+    <p className="trip-package-note">Indicative prices per person for the sample dates shown. Your final quote depends on your travel dates, room type and availability. Any package can be reserved with a flat {ADVANCE_LABEL} booking amount; the balance is payable later.</p>
   </section>
 }

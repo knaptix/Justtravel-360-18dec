@@ -7,7 +7,7 @@ import { AboutPage, ContactPage, isPolicySlug, PolicyPage, StoriesPage, SupportP
 import { getTrips } from '@/lib/cms'
 import { Gallery } from '@/components/gallery'
 import { BookingPreview } from '@/components/booking-preview'
-import { DeparturesPage, FlightsVisaPage, HotelsPage, PackagesPage, SpecialityPage } from '@/components/service-pages'
+import { FlightsVisaPage, HotelsPage, PackagesPage, SpecialityPage } from '@/components/service-pages'
 import '../../service-pages.css'
 import '../../hotel-enquiry.css'
 import type { Metadata } from 'next'
@@ -15,7 +15,6 @@ import type { Metadata } from 'next'
 const seoPages: Record<string, { title: string; description: string }> = {
   'family-holidays': { title: 'Family Holiday Packages from India | JustTravel360', description: 'Plan a personalised family holiday with destination ideas, family-friendly stays and experiences for every age. Enquire with JustTravel360.' },
   'honeymoon-holidays': { title: 'Honeymoon Packages & Romantic Holidays | JustTravel360', description: 'Explore romantic honeymoon destinations, boutique stays and tailored experiences with personal planning support from JustTravel360.' },
-  departures: { title: 'Fixed Departure Group Tours | JustTravel360', description: 'Explore fixed departure group tour ideas and ask about upcoming schedules, itineraries and availability with JustTravel360.' },
   hotels: { title: 'Hotel & Resort Reservations | JustTravel360', description: 'Get hotel booking assistance for destinations across India and abroad. Compare room types, meal plans and facilities with JustTravel360.' },
   'holiday-packages': { title: 'Domestic & International Holiday Packages | JustTravel360', description: 'Browse trip ideas and request tailored domestic or international holiday packages with JustTravel360.' },
   'flights-visa': { title: 'Flight Booking & Visa Assistance | JustTravel360', description: 'Get help with domestic and international flight enquiries, visa documentation guidance and travel document information.' },
@@ -70,10 +69,6 @@ export default async function Inner({ params, searchParams }: { params: Promise<
   else if (section === 'hotels') content = <HotelsPage/>
   else if (section === 'holiday-packages') content = <PackagesPage/>
   else if (section === 'flights-visa') content = <FlightsVisaPage/>
-  else if (section === 'departures') {
-    const trips = await getTrips()
-    content = <DeparturesPage trips={trips.map(({ slug, data }) => ({ slug, data: { title: data.title, location: data.location, duration: data.duration, category: data.category, image: data.image, description: data.description, region: data.region } }))}/>
-  }
   else if (section === 'gallery') content = <Gallery/>
   else if (section === 'plan') { const trips = await getTrips(); content = <BookingPreview trips={trips.map(({ slug, data }) => ({ slug, title: data.title }))} initialTrip={typeof query.trip === 'string' ? query.trip : undefined}/> }
   else if (section === 'about') content = <AboutPage/>

@@ -5,8 +5,11 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { ArrowRight, CalendarDays, MapPin } from 'lucide-react'
 import type { getUpcomingDepartures } from '@/lib/cms'
+import { bookingHref } from '@/lib/booking-catalog'
+import { BOOKING_ADVANCE_AMOUNT, formatInr } from '@/lib/booking-format'
 
 type Departure = Awaited<ReturnType<typeof getUpcomingDepartures>>[number]
+const ADVANCE_LABEL = formatInr(BOOKING_ADVANCE_AMOUNT)
 
 function formatPrice(price: number) {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price)
@@ -116,9 +119,12 @@ export function FixedDepartures({ departures }: { departures: Departure[] }) {
               </div>
 
               <div className="jt-fixed-actions">
-                <Link className="jt-fixed-enquire" href={enquireHref}>{soldOut ? 'Ask about waitlist' : 'Enquire for this date'} <ArrowRight size={15} aria-hidden="true" /></Link>
+                {soldOut
+                  ? <Link className="jt-fixed-enquire" href={enquireHref}>Ask about waitlist <ArrowRight size={15} aria-hidden="true" /></Link>
+                  : <Link className="jt-fixed-enquire jt-fixed-book" href={bookingHref({ departureSlug: selected.slug })}>Book now · {ADVANCE_LABEL} <ArrowRight size={15} aria-hidden="true" /></Link>}
                 {journey.tripSlug && <Link className="jt-fixed-itinerary" href={`/trips/${journey.tripSlug}`}>View itinerary <ArrowRight size={15} aria-hidden="true" /></Link>}
               </div>
+              <p className="jt-fixed-advance">{soldOut ? 'Fully booked for this date — ask us about the next one.' : `Reserve with ${ADVANCE_LABEL} · balance payable later`}</p>
             </div>
           </article>
         })}

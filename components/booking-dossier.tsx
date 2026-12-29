@@ -44,6 +44,7 @@ function journeyFor(booking: PublicBooking) {
     return { steps: FULL_JOURNEY, stage: getJourneyStage(booking) }
   }
   const stageByStatus: Record<BookingStatus, number> = {
+    pending_payment: 1,
     enquiry: 0,
     confirmed: 1,
     documents_ready: 2,
@@ -174,6 +175,14 @@ export function BookingDossier({ booking, headingRef, onReset }: Props) {
                 </dt>
                 <dd>{booking.travellerName}</dd>
               </div>
+              {booking.packageName ? (
+                <div>
+                  <dt>
+                    <ArrowUpRight size={15} aria-hidden="true" /> Package
+                  </dt>
+                  <dd>{booking.packageName}</dd>
+                </div>
+              ) : null}
             </dl>
           </div>
         </section>
@@ -255,6 +264,12 @@ export function BookingDossier({ booking, headingRef, onReset }: Props) {
               <p className="bk-pay-note">
                 <CircleAlert size={15} aria-hidden="true" /> Any refund or credit for a cancelled booking follows our
                 cancellation policy.
+              </p>
+            ) : booking.status === 'pending_payment' && booking.paidAmount < booking.advanceAmount ? (
+              <p className="bk-pay-note">
+                <Clock size={15} aria-hidden="true" />
+                Booking amount of {formatInr(booking.advanceAmount)} is pending. Our team will share a secure payment
+                link to confirm your seats.
               </p>
             ) : balance > 0 ? (
               <p className="bk-pay-note">
